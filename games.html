@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="اجرای بازی‌های نوستالژیک فلش (SWF) تحت وب در MASHRACE.IR" />
+  <title>MASHRACE.IR | بازی‌های فلش</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .player-stage {
+      background: #03060c;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius);
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    #ruffle-container {
+      width: 100%;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ruffle-container ruffle-player {
+      width: 100%;
+      height: 100%;
+    }
+
+    .player-placeholder {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .file-upload-label {
+      cursor: pointer;
+    }
+
+    #swf-file-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">MASHRACE<span>.IR</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="index.html#projects">پروژه‌ها</a></li>
+        <li><a href="blog.html">مقالات</a></li>
+        <li><a href="games.html" class="active">بازی‌های فلش</a></li>
+        <li><a href="index.html#contact">ارتباط با من</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge" style="margin-bottom: 12px;">قدرت‌گرفته از Ruffle WebAssembly</span>
+        <h2>آرشیو <span>بازی‌های فلش (SWF)</span></h2>
+        <p>
+          این صفحه فایل‌های فلش (با پسوند <code>.swf</code>) را مستقیماً در مرورگر اجرا می‌کند.
+          فایل‌های بازی خودتان را داخل پوشه <code>games/</code> بگذارید یا همین الان یک فایل <code>.swf</code> از سیستم انتخاب کنید.
+        </p>
+      </div>
+
+      <!-- ابزار انتخاب فایل لوکال و وضعیت -->
+      <div class="toolbar">
+        <div id="now-playing" style="color: var(--neon-cyan); font-weight: 600;">
+          هیچ بازی‌ای در حال اجرا نیست
+        </div>
+        <label for="swf-file-input" class="btn btn-outline file-upload-label">
+          اجرای فایل .swf از سیستم خودتان
+        </label>
+        <input id="swf-file-input" type="file" accept=".swf" />
+      </div>
+
+      <!-- صفحه نمایش شبیه‌ساز فلش -->
+      <div class="player-stage">
+        <div id="ruffle-container">
+          <div class="player-placeholder">
+            <h3>یک بازی انتخاب کنید یا فایل <code>.swf</code> خود را بارگذاری کنید</h3>
+            <p style="margin-top: 8px;">
+              شبیه‌ساز Ruffle به صورت خودکار فایل فلش را بدون نیاز به Adobe Flash اجرا می‌کند.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- لیست بازی‌های موجود در مخزن -->
+      <div class="section-header" style="margin-top: 40px;">
+        <h2>لیست <span>بازی‌های سایت</span></h2>
+        <p>بعد از قرار دادن فایل‌های <code>.swf</code> در پوشه <code>games/</code>، نام آن‌ها را در اسکریپت این صفحه ثبت کنید.</p>
+      </div>
+
+      <div id="games-grid" class="grid grid-3"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="direction: ltr;">
+      &copy; 2026 MASHRACE.IR &mdash; Retro Flash Arcade
+    </div>
+  </footer>
+
+  <!-- لود کردن شبیه‌ساز متن‌باز Ruffle از CDN -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // لیست بازی‌های فلش سایت:
+    // فایل‌های .swf را در پوشه games/ قرار دهید و اینجا معرفی کنید.
+    const FLASH_GAMES = [
+      {
+        title: "بازی نمونه ۱ (فایل را اضافه کنید)",
+        file: "games/sample-game.swf",
+        description: "فایل sample-game.swf را در پوشه games بگذارید یا نام فایل خودتان را جایگزین کنید."
+      }
+    ];
+
+    const ruffleContainer = document.getElementById("ruffle-container");
+    const nowPlaying = document.getElementById("now-playing");
+    const fileInput = document.getElementById("swf-file-input");
+    const gamesGrid = document.getElementById("games-grid");
+
+    let activePlayer = null;
+
+    function mountRuffleAndPlay(urlOrBuffer, label, isBinary = false) {
+      if (!window.RufflePlayer) {
+        nowPlaying.textContent = "خطا: شبیه‌ساز Ruffle هنوز بارگذاری نشده است (اتصال اینترنت را بررسی کنید).";
+        return;
+      }
+
+      const ruffle = window.RufflePlayer.newest();
+      ruffleContainer.innerHTML = "";
+      activePlayer = ruffle.createPlayer();
+      ruffleContainer.appendChild(activePlayer);
+
+      nowPlaying.textContent = `در حال اجرا: ${label}`;
+
+      if (isBinary) {
+        activePlayer.load({ data: urlOrBuffer });
+      } else {
+        activePlayer.load(urlOrBuffer);
+      }
+    }
+
+    // اجرای فایل .swf از سیستم کاربر (برای تست سریع)
+    fileInput.addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const buffer = await file.arrayBuffer();
+      mountRuffleAndPlay(new Uint8Array(buffer), file.name, true);
+    });
+
+    // ساخت کارت‌های بازی در صفحه
+    FLASH_GAMES.forEach((game) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = game.title;
+
+      const desc = document.createElement("p");
+      desc.style.color = "var(--text-muted)";
+      desc.style.margin = "10px 0 18px";
+      desc.textContent = game.description;
+
+      const btn = document.createElement("button");
+      btn.className = "btn btn-primary";
+      btn.textContent = "اجرای بازی";
+      btn.addEventListener("click", () => {
+        mountRuffleAndPlay(game.file, game.title, false);
+        ruffleContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      card.append(title, desc, btn);
+      gamesGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مقالات و یادداشت‌های محمد اشرفی در MASHRACE.IR" />
+  <title>MASHRACE.IR | مقالات</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--neon-cyan);
+      margin-bottom: 10px;
+    }
+
+    .article-reader {
+      display: none;
+      margin-top: 32px;
+      background: var(--card-bg);
+      border: 1px solid rgba(244, 63, 142, 0.4);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .article-reader.visible {
+      display: block;
+    }
+
+    .article-reader h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .article-reader p {
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.95;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">MASHRACE<span>.IR</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="index.html#projects">پروژه‌ها</a></li>
+        <li><a href="blog.html" class="active">مقالات</a></li>
+        <li><a href="games.html">بازی‌های فلش</a></li>
+        <li><a href="index.html#contact">ارتباط با من</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge" style="margin-bottom: 12px;">وبلاگ و یادداشت‌ها</span>
+        <h2>مقالات <span>فنی و آموزشی</span></h2>
+        <p>
+          برای اضافه کردن مقاله جدید، کافیست فایل <code>data/articles.js</code> را باز کنید و یک مورد جدید به لیست اضافه کنید.
+        </p>
+      </div>
+
+      <!-- لیست مقالات به صورت خودکار اینجا ساخته می‌شود -->
+      <div id="articles-grid" class="grid grid-2"></div>
+
+      <!-- بخش خواندن متن کامل مقاله انتخاب‌شده -->
+      <article id="article-reader" class="article-reader" aria-live="polite">
+        <div class="article-meta">
+          <span id="reader-category"></span>
+          <span>•</span>
+          <span id="reader-date"></span>
+        </div>
+        <h3 id="reader-title"></h3>
+        <div id="reader-body"></div>
+        <button id="close-reader" class="btn btn-outline" style="margin-top: 12px;">بستن مقاله</button>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="direction: ltr;">
+      &copy; 2026 MASHRACE.IR &mdash; Articles
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="data/articles.js"></script>
+  <script>
+    const grid = document.getElementById("articles-grid");
+    const reader = document.getElementById("article-reader");
+    const readerTitle = document.getElementById("reader-title");
+    const readerCategory = document.getElementById("reader-category");
+    const readerDate = document.getElementById("reader-date");
+    const readerBody = document.getElementById("reader-body");
+    const closeBtn = document.getElementById("close-reader");
+
+    function openArticle(article) {
+      readerCategory.textContent = article.category;
+      readerDate.textContent = article.date;
+      readerTitle.textContent = article.title;
+      readerBody.innerHTML = "";
+
+      article.content.forEach((paragraph) => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        readerBody.appendChild(p);
+      });
+
+      reader.classList.add("visible");
+      reader.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    ARTICLES.forEach((article) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const meta = document.createElement("div");
+      meta.className = "article-meta";
+      meta.textContent = `${article.category} • ${article.date}`;
+
+      const title = document.createElement("h3");
+      title.textContent = article.title;
+
+      const summary = document.createElement("p");
+      summary.style.color = "var(--text-muted)";
+      summary.style.margin = "10px 0 18px";
+      summary.textContent = article.summary;
+
+      const btn = document.createElement("button");
+      btn.className = "btn btn-primary";
+      btn.textContent = "خواندن مقاله";
+      btn.addEventListener("click", () => openArticle(article));
+
+      card.append(meta, title, summary, btn);
+      grid.appendChild(card);
+    });
+
+    closeBtn.addEventListener("click", () => {
+      reader.classList.remove("visible");
+    });
+  </script>
+</body>
+</html>

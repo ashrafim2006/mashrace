@@ -2,170 +2,184 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <!-- باعث می‌شود صفحه در موبایل و دسکتاپ به درستی مقیاس‌بندی (Responsive) شود -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="وب‌سایت MASHRACE.IR در حال ساخت و راه‌اندازی است." />
-  <title>MASHRACE.IR | در حال ساخت</title>
-
-  <style>
-    /* متغیرهای CSS برای مدیریت راحت‌تر رنگ‌ها در کل صفحه */
-    :root {
-      --bg-dark: #070b14;
-      --card-bg: rgba(13, 20, 36, 0.78);
-      --neon-cyan: #22d3ee;
-      --neon-pink: #f43f8e;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-    }
-
-    /* Reset پایه برای حذف فاصله‌های پیش‌فرض مرورگر */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(244, 63, 142, 0.14), transparent 45%);
-      color: var(--text-main);
-      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    /* کانتینر اصلی صفحه */
-    .container {
-      width: 100%;
-      max-width: 960px;
-      background: var(--card-bg);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        0 0 30px rgba(34, 211, 238, 0.12);
-      backdrop-filter: blur(10px);
-      text-align: center;
-    }
-
-    /* قاب تصویر اصلی */
-    .hero-frame {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(244, 63, 142, 0.35);
-      box-shadow: 0 0 24px rgba(244, 63, 142, 0.15);
-    }
-
-    .hero-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-
-    /* بخش متن و وضعیت زیر تصویر */
-    .status-box {
-      padding: 24px 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--neon-cyan);
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-    }
-
-    /* نقطه چشمک‌زن کنار وضعیت */
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--neon-pink);
-      box-shadow: 0 0 10px var(--neon-pink);
-      animation: pulse 1.5s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.35);
-        opacity: 0.55;
-      }
-    }
-
-    h1 {
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    h1 span {
-      color: var(--neon-pink);
-      text-shadow: 0 0 14px rgba(244, 63, 142, 0.55);
-    }
-
-    p {
-      max-width: 560px;
-      font-size: 0.98rem;
-      line-height: 1.8;
-      color: var(--text-muted);
-    }
-
-    footer {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      direction: ltr;
-    }
-  </style>
+  <meta name="description" content="وب‌سایت شخصی محمد اشرفی — دانشجوی مهندسی کامپیوتر، پروژه‌ها، مقالات و آرشیو بازی‌های فلش." />
+  <title>MASHRACE.IR | خانه</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <main class="container">
-    <div class="hero-frame">
-      <img
-        src="assets/coming-soon.jpg"
-        alt="تیم مهندسی در حال ساخت وب‌سایت MASHRACE.IR روی مادربرد"
-      />
+  <!-- نوار ناوبری مشترک -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">MASHRACE<span>.IR</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html" class="active">خانه</a></li>
+        <li><a href="#projects">پروژه‌ها</a></li>
+        <li><a href="blog.html">مقالات</a></li>
+        <li><a href="games.html">بازی‌های فلش</a></li>
+        <li><a href="#contact">ارتباط با من</a></li>
+      </ul>
     </div>
+  </header>
 
-    <section class="status-box">
-      <div class="badge">
-        <span class="dot" aria-hidden="true"></span>
-        <span>در حال توسعه و راه‌اندازی</span>
+  <main>
+    <!-- بخش معرفی اولیه (Hero) -->
+    <section class="container hero">
+      <div>
+        <span class="badge">دانشجوی مهندسی کامپیوتر</span>
+        <h1>سلام! من محمد هستم و اینجا <span>MASHRACE.IR</span> است</h1>
+        <p class="hero-desc">
+          اینجا خانه دیجیتال من برای به اشتراک گذاشتن پروژه‌ها و نمونه‌کارهای برنامه‌نویسی،
+          یادداشت‌ها و مقالات فنی، و البته یک کلکسیون از بازی‌های نوستالژیک فلش است.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها</a>
+          <a href="games.html" class="btn btn-outline">بازی‌های نوستالژیک فلش</a>
+        </div>
       </div>
 
-      <h1>سایت <span>MASHRACE.IR</span> به زودی آماده می‌شود</h1>
-
-      <p>
-        در حال آماده‌سازی زیرساخت و طراحی نسخه نهایی هستیم. به زودی با امکانات کامل برمی‌گردیم!
-      </p>
+      <div class="hero-visual">
+        <img src="assets/coming-soon.jpg" alt="تصویر تم مهندسی کامپیوتر MASHRACE.IR" />
+      </div>
     </section>
 
-    <footer>
-      &copy; 2026 MASHRACE.IR &mdash; Under Construction
-    </footer>
+    <!-- بخش درباره من و مهارت‌ها -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>درباره <span>من و مهارت‌ها</span></h2>
+          <p>در حال یادگیری، ساخت پروژه‌های واقعی و تجربه دنیای نرم‌افزار و وب.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>مسیر من</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              دانشجوی مهندسی کامپیوتر هستم و به توسعه وب، الگوریتم‌ها، معماری کامپیوتر و ساخت ابزارهای کاربردی علاقه دارم.
+              این سایت هم اولین پروژه وب شخصی من است که قدم‌به‌قدم توسعه‌اش می‌دهم.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>تکنولوژی‌ها و ابزارها</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              مهارت‌هایی که در حال کار و یادگیری آن‌ها هستم:
+            </p>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">C / C++</span>
+              <span class="tag">Python</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش پروژه‌ها و نمونه‌کارها -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>پروژه‌ها و <span>نمونه‌کارها</span></h2>
+          <p>مجموعه‌ای از پروژه‌هایی که ساخته‌ام. برای اضافه کردن پروژه جدید کافیست یک کارت مشابه اینجا بگذارید.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>وب‌سایت شخصی MASHRACE.IR</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              اولین پروژه وب من با ساختار چندصفحه‌ای، طراحی واکنش‌گرا، بخش مقالات و شبیه‌ساز بازی‌های فلش.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JS</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>اجراکننده بازی‌های فلش (SWF)</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              صفحه‌ای برای زنده کردن بازی‌های قدیمی با فرمت <code>.swf</code> به کمک موتور WebAssembly به نام Ruffle.
+            </p>
+            <div class="tags">
+              <span class="tag">Ruffle</span>
+              <span class="tag">WebAssembly</span>
+              <span class="tag">SWF</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>پروژه بعدی در راه است...</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              این کارت به عنوان نمونه قرار داده شده تا هر زمان پروژه دانشگاهی یا شخصی جدیدی ساختید جایگزینش کنید.
+            </p>
+            <div class="tags">
+              <span class="tag">Coming Soon</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش دسترسی سریع به مقالات و بازی‌ها -->
+    <section class="section">
+      <div class="container grid grid-2">
+        <article class="card">
+          <h3>مقالات و یادداشت‌های من</h3>
+          <p style="color: var(--text-muted); margin: 10px 0 18px;">
+            تجربیات یادگیری، خلاصه درس‌ها و نکات برنامه‌نویسی را در صفحه مقالات بخوانید.
+          </p>
+          <a href="blog.html" class="btn btn-primary">رفتن به بخش مقالات</a>
+        </article>
+
+        <article class="card">
+          <h3>آرشیو بازی‌های نوستالژیک</h3>
+          <p style="color: var(--text-muted); margin: 10px 0 18px;">
+            بازی‌های کلاسیک فلش (<code>.swf</code>) را مستقیماً داخل مرورگر بدون نیاز به نصب هیچ برنامه‌ای اجرا کنید.
+          </p>
+          <a href="games.html" class="btn btn-outline">اجرای بازی‌های فلش</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش راه‌های ارتباطی -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>راه‌های <span>ارتباطی</span></h2>
+          <p>برای همکاری، تبادل نظر یا سلام و احوالپرسی می‌توانید از راه‌های زیر با من در ارتباط باشید.</p>
+        </div>
+
+        <div class="contact-links">
+          <a class="contact-item" href="https://github.com/ashrafim2006" target="_blank" rel="noopener noreferrer">
+            <span>GitHub (@ashrafim2006)</span>
+          </a>
+          <a class="contact-item" href="mailto:ashrafim2006@gmail.com">
+            <span>ایمیل: ashrafim2006@gmail.com</span>
+          </a>
+          <!-- لینک تلگرام یا لینکدین خودتان را می‌توانید جایگزین # کنید -->
+          <a class="contact-item" href="#" title="لینک تلگرام خود را اینجا قرار دهید">
+            <span>تلگرام (به زودی)</span>
+          </a>
+          <a class="contact-item" href="#" title="لینک لینکدین خود را اینجا قرار دهید">
+            <span>لینکدین (به زودی)</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container" style="direction: ltr;">
+      &copy; 2026 MASHRACE.IR &mdash; Built by Mohammad Ashrafi
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
