@@ -127,12 +127,37 @@
   <script src="js/main.js"></script>
   <script>
     // لیست بازی‌های فلش سایت:
-    // فایل‌های .swf را در پوشه games/ قرار دهید و اینجا معرفی کنید.
+    // نام نمایشی (title) می‌تواند هر متن دلخواهی باشد و نیازی به تغییر اسم فایل نیست.
     const FLASH_GAMES = [
       {
-        title: "بازی نمونه ۱ (فایل را اضافه کنید)",
-        file: "games/sample-game.swf",
-        description: "فایل sample-game.swf را در پوشه games بگذارید یا نام فایل خودتان را جایگزین کنید."
+        title: "Raft Wars Classic",
+        file: "games/raft-wars-classic.swf",
+        description: "بازی کلاسیک و نوستالژیک نبرد روی قایق — یکی از محبوب‌ترین بازی‌های فلش!"
+      },
+      {
+        title: "Obama Alien Defense",
+        file: "games/obama-alien-defense/بازی اوباما.swf",
+        description: "دفاع در برابر فضایی‌ها در شهرهای مختلف (شامل فایل‌های مراحل در پوشه levels)."
+      },
+      {
+        title: "Asgard",
+        file: "games/asgard.swf",
+        description: "ماجراجویی و اکشن در دنیای آسگارد."
+      },
+      {
+        title: "Black Knight",
+        file: "games/blackknight.swf",
+        description: "بازی کلاسیک شوالیه سیاه."
+      },
+      {
+        title: "Forks and Arrows",
+        file: "games/forksandarrows.swf",
+        description: "بازی تیراندازی و دقت با کمان."
+      },
+      {
+        title: "بازی ۹۷ (97)",
+        file: "games/97.swf",
+        description: "بازی نوستالژیک فلش ۹۷."
       }
     ];
 
@@ -159,7 +184,7 @@
       if (isBinary) {
         activePlayer.load({ data: urlOrBuffer });
       } else {
-        activePlayer.load(urlOrBuffer);
+        activePlayer.load(encodeURI(urlOrBuffer));
       }
     }
 
