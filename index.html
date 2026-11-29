@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <!-- باعث می‌شود صفحه در موبایل و دسکتاپ به درستی مقیاس‌بندی (Responsive) شود -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="وب‌سایت MASHRACE.IR در حال ساخت و راه‌اندازی است." />
+  <title>MASHRACE.IR | در حال ساخت</title>
+
+  <style>
+    /* متغیرهای CSS برای مدیریت راحت‌تر رنگ‌ها در کل صفحه */
+    :root {
+      --bg-dark: #070b14;
+      --card-bg: rgba(13, 20, 36, 0.78);
+      --neon-cyan: #22d3ee;
+      --neon-pink: #f43f8e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    /* Reset پایه برای حذف فاصله‌های پیش‌فرض مرورگر */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(244, 63, 142, 0.14), transparent 45%);
+      color: var(--text-main);
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* کانتینر اصلی صفحه */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card-bg);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(34, 211, 238, 0.12);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    /* قاب تصویر اصلی */
+    .hero-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 63, 142, 0.35);
+      box-shadow: 0 0 24px rgba(244, 63, 142, 0.15);
+    }
+
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* بخش متن و وضعیت زیر تصویر */
+    .status-box {
+      padding: 24px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    /* نقطه چشمک‌زن کنار وضعیت */
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--neon-pink);
+      box-shadow: 0 0 10px var(--neon-pink);
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 0.55;
+      }
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    h1 span {
+      color: var(--neon-pink);
+      text-shadow: 0 0 14px rgba(244, 63, 142, 0.55);
+    }
+
+    p {
+      max-width: 560px;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="hero-frame">
+      <img
+        src="assets/coming-soon.jpg"
+        alt="تیم مهندسی در حال ساخت وب‌سایت MASHRACE.IR روی مادربرد"
+      />
+    </div>
+
+    <section class="status-box">
+      <div class="badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span>در حال توسعه و راه‌اندازی</span>
+      </div>
+
+      <h1>سایت <span>MASHRACE.IR</span> به زودی آماده می‌شود</h1>
+
+      <p>
+        در حال آماده‌سازی زیرساخت و طراحی نسخه نهایی هستیم. به زودی با امکانات کامل برمی‌گردیم!
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 MASHRACE.IR &mdash; Under Construction
+    </footer>
+  </main>
+</body>
+</html>
