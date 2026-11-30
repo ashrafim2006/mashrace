@@ -455,10 +455,19 @@
       fullscreenBtn.style.display = "inline-flex";
       showGameDetails(gameData);
 
-      if (isBinary) {
-        activePlayer.load({ data: urlOrBuffer });
-      } else {
-        activePlayer.load(encodeURI(urlOrBuffer));
+      const loadPromise = isBinary
+        ? activePlayer.load({ data: urlOrBuffer })
+        : activePlayer.load({
+            url: encodeURI(urlOrBuffer),
+            base: encodeURI(urlOrBuffer.slice(0, urlOrBuffer.lastIndexOf("/") + 1)),
+            allowScriptAccess: true
+          });
+
+      if (loadPromise && typeof loadPromise.catch === "function") {
+        loadPromise.catch((err) => {
+          console.error("Ruffle load error:", err);
+          nowPlaying.textContent = `خطا در بارگذاری بازی (${label}) — جزئیات در Console مرورگر ثبت شد.`;
+        });
       }
     }
 
