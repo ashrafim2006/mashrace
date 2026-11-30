@@ -56,6 +56,138 @@
     #swf-file-input {
       display: none;
     }
+
+    /* پنل اطلاعات بازی زیر کادر اجرا */
+    .game-details {
+      display: none;
+      max-width: 760px;
+      margin: 0 auto 36px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .game-details.visible {
+      display: block;
+    }
+
+    .controls-block {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .details-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-bottom: 12px;
+    }
+
+    .controls-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .control-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .control-item kbd {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .story-text {
+      color: var(--text-main);
+      line-height: 1.9;
+      font-size: 0.95rem;
+    }
+
+    /* کارت‌های مینیمال و مربعی بازی‌ها */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      color: inherit;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.15);
+    }
+
+    .game-card.active {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 22px rgba(244, 63, 142, 0.25);
+    }
+
+    .game-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(244, 63, 142, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-thumb-fallback {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+      user-select: none;
+    }
+
+    .game-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding-bottom: 4px;
+    }
   </style>
 </head>
 <body>
@@ -112,7 +244,19 @@
         </div>
       </div>
 
-      <div id="games-grid" class="grid grid-3" style="margin-top: 32px;"></div>
+      <!-- بخش دکمه‌های بازی و خلاصه داستان زیر کادر اجرا -->
+      <section id="game-details" class="game-details" aria-live="polite">
+        <div class="controls-block">
+          <div class="details-label">دکمه‌های کنترل بازی</div>
+          <div id="game-controls" class="controls-list"></div>
+        </div>
+        <div>
+          <div class="details-label">خلاصه داستان و توضیحات</div>
+          <p id="game-story" class="story-text"></p>
+        </div>
+      </section>
+
+      <div id="games-grid" class="games-grid"></div>
     </div>
   </main>
 
@@ -136,32 +280,57 @@
   <script src="js/main.js"></script>
   <script>
     // لیست بازی‌های فلش سایت:
-    // نام نمایشی (title) می‌تواند هر متن دلخواهی باشد و نیازی به تغییر اسم فایل نیست.
+    // برای اضافه کردن عکس پروفایل مربعی، آدرس عکس را در cover قرار دهید (مثلاً "assets/games/raft.jpg").
     const FLASH_GAMES = [
       {
         title: "نبرد اطلس",
         file: "games/raft-wars-classic.swf",
-        description: "بازی کلاسیک و نوستالژیک نبرد روی قایق!"
+        cover: "",
+        controls: [
+          { key: "Mouse", action: "هدف‌گیری و تعیین قدرت پرتاب" },
+          { key: "Left Click", action: "شلیک" }
+        ],
+        story: "اطلس و برادرش در ساحل یک گنج بزرگ پیدا می‌کنند، اما دزدان دریایی و دشمنان طمع‌کار برای دزدیدن آن از راه می‌رسند! شما باید با قایق کوچک و توپ‌های تنیس و نارنجک، زاویه و قدرت شلیک را دقیق تنظیم کنید و قبل از غرق شدن، تمام مهاجمان را از بین ببرید."
       },
       {
         title: "اوباما",
         file: "games/obama-alien-defense/بازی اوباما.swf",
-        description: "ماجراجویی و دفاع در برابر فضایی‌ها در شهرهای مختلف."
+        cover: "",
+        controls: [
+          { key: "Mouse", action: "تعامل با محیط و انتخاب آیتم‌ها" },
+          { key: "Left Click", action: "کلیک و حل معماها" }
+        ],
+        story: "بیگانگان فضایی به شهرهای بزرگ دنیا حمله کرده‌اند و شما باید در نقش اوباما با هوشمندی، پیدا کردن سرنخ‌ها و حل معماهای بامزه در مراحل مختلف (لندن، نیویورک و...) نقشه فضایی‌ها را خنثی کنید و زمین را نجات دهید."
       },
       {
         title: "آقا پهلوون",
         file: "games/asgard.swf",
-        description: "بازی اکشن و ماجراجویی آقا پهلوون."
+        cover: "",
+        controls: [
+          { key: "Arrow Keys", action: "حرکت و پرش" },
+          { key: "Space / Z / X", action: "ضربه و حمله" }
+        ],
+        story: "یک بازی اکشن و ماجراجویی کلاسیک که در آن باید در نقش یک جنگجوی قدرتمند وارد سرزمین‌های پرخطر شوید، با هیولاها و نگهبانان مبارزه کنید و مراحل چالش‌برانگیز را یکی پس از دیگری پشت سر بگذارید."
       },
       {
         title: "قلعه فرشتگان",
         file: "games/forksandarrows.swf",
-        description: "بازی تیراندازی و دفاع از قلعه با کمان."
+        cover: "",
+        controls: [
+          { key: "Mouse", action: "نشانه گیری با کمان" },
+          { key: "Left Click", action: "کشیدن زه و پرتاب تیر" }
+        ],
+        story: "مهاجمان به قلعه شما هجوم آورده‌اند و تنها امید دفاع، مهارت تیراندازی شماست! با کمان خود مسیر حرکت دشمنان را پیش‌بینی کنید، ارتقاهای قلعه را بخرید و نگذارید دیوارهای قلعه فرشتگان سقوط کند."
       },
       {
         title: "اسکندر",
         file: "games/97.swf",
-        description: "بازی نوستالژیک فلش اسکندر."
+        cover: "",
+        controls: [
+          { key: "Arrow Keys / WASD", action: "حرکت در محیط" },
+          { key: "Mouse / Space", action: "حمله و تعامل" }
+        ],
+        story: "یک بازی نوستالژیک و قدیمی از کلکسیون بازی‌های فلش فارسی‌زبان که پر از چالش‌های کلاسیک و خاطرات گیمرهای قدیمی است."
       }
     ];
 
@@ -170,8 +339,12 @@
     const fileInput = document.getElementById("swf-file-input");
     const gamesGrid = document.getElementById("games-grid");
     const fullscreenBtn = document.getElementById("fullscreen-btn");
+    const gameDetails = document.getElementById("game-details");
+    const gameControls = document.getElementById("game-controls");
+    const gameStory = document.getElementById("game-story");
 
     let activePlayer = null;
+    let activeCard = null;
 
     fullscreenBtn.addEventListener("click", () => {
       if (ruffleContainer.requestFullscreen) {
@@ -179,7 +352,32 @@
       }
     });
 
-    function mountRuffleAndPlay(urlOrBuffer, label, isBinary = false) {
+    function showGameDetails(game) {
+      if (!game) {
+        gameDetails.classList.remove("visible");
+        return;
+      }
+
+      gameControls.innerHTML = "";
+      game.controls.forEach((ctrl) => {
+        const item = document.createElement("div");
+        item.className = "control-item";
+
+        const keyEl = document.createElement("kbd");
+        keyEl.textContent = ctrl.key;
+
+        const actionEl = document.createElement("span");
+        actionEl.textContent = ctrl.action;
+
+        item.append(keyEl, actionEl);
+        gameControls.appendChild(item);
+      });
+
+      gameStory.textContent = game.story;
+      gameDetails.classList.add("visible");
+    }
+
+    function mountRuffleAndPlay(urlOrBuffer, label, isBinary = false, gameData = null) {
       if (!window.RufflePlayer) {
         nowPlaying.textContent = "خطا: شبیه‌ساز Ruffle هنوز بارگذاری نشده است (اتصال اینترنت را بررسی کنید).";
         return;
@@ -192,6 +390,7 @@
 
       nowPlaying.textContent = `در حال اجرا: ${label}`;
       fullscreenBtn.style.display = "inline-flex";
+      showGameDetails(gameData);
 
       if (isBinary) {
         activePlayer.load({ data: urlOrBuffer });
@@ -205,32 +404,55 @@
       const file = event.target.files[0];
       if (!file) return;
 
+      if (activeCard) {
+        activeCard.classList.remove("active");
+        activeCard = null;
+      }
+
       const buffer = await file.arrayBuffer();
-      mountRuffleAndPlay(new Uint8Array(buffer), file.name, true);
+      mountRuffleAndPlay(new Uint8Array(buffer), file.name, true, null);
     });
 
-    // ساخت کارت‌های بازی در صفحه
+    // ساخت کارت‌های مینیمال و مربعی بازی در صفحه
     FLASH_GAMES.forEach((game) => {
-      const card = document.createElement("article");
-      card.className = "card";
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "game-card";
 
-      const title = document.createElement("h3");
+      const thumb = document.createElement("div");
+      thumb.className = "game-thumb";
+
+      if (game.cover) {
+        const img = document.createElement("img");
+        img.src = game.cover;
+        img.alt = game.title;
+        img.addEventListener("error", () => {
+          thumb.innerHTML = `<span class="game-thumb-fallback">${game.title.charAt(0)}</span>`;
+        });
+        thumb.appendChild(img);
+      } else {
+        const fallback = document.createElement("span");
+        fallback.className = "game-thumb-fallback";
+        fallback.textContent = game.title.charAt(0);
+        thumb.appendChild(fallback);
+      }
+
+      const title = document.createElement("div");
+      title.className = "game-title";
       title.textContent = game.title;
 
-      const desc = document.createElement("p");
-      desc.style.color = "var(--text-muted)";
-      desc.style.margin = "10px 0 18px";
-      desc.textContent = game.description;
+      card.addEventListener("click", () => {
+        if (activeCard) {
+          activeCard.classList.remove("active");
+        }
+        card.classList.add("active");
+        activeCard = card;
 
-      const btn = document.createElement("button");
-      btn.className = "btn btn-primary";
-      btn.textContent = "اجرای بازی";
-      btn.addEventListener("click", () => {
-        mountRuffleAndPlay(game.file, game.title, false);
+        mountRuffleAndPlay(game.file, game.title, false, game);
         ruffleContainer.scrollIntoView({ behavior: "smooth", block: "center" });
       });
 
-      card.append(title, desc, btn);
+      card.append(thumb, title);
       gamesGrid.appendChild(card);
     });
   </script>
