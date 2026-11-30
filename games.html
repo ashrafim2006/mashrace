@@ -11,18 +11,19 @@
       background: #03060c;
       border: 1px solid rgba(34, 211, 238, 0.35);
       border-radius: var(--radius);
-      min-height: 460px;
+      max-width: 760px;
+      margin: 0 auto 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 24px;
       position: relative;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
     }
 
     #ruffle-container {
       width: 100%;
-      height: 500px;
+      aspect-ratio: 4 / 3;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -88,10 +89,15 @@
         <div id="now-playing" style="color: var(--neon-cyan); font-weight: 600;">
           هیچ بازی‌ای در حال اجرا نیست
         </div>
-        <label for="swf-file-input" class="btn btn-outline file-upload-label">
-          اجرای فایل .swf از سیستم خودتان
-        </label>
-        <input id="swf-file-input" type="file" accept=".swf" />
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button id="fullscreen-btn" class="btn btn-primary" type="button" style="display: none;">
+            تمام‌صفحه
+          </button>
+          <label for="swf-file-input" class="btn btn-outline file-upload-label">
+            اجرای فایل .swf از سیستم خودتان
+          </label>
+          <input id="swf-file-input" type="file" accept=".swf" />
+        </div>
       </div>
 
       <!-- صفحه نمایش شبیه‌ساز فلش -->
@@ -122,6 +128,15 @@
     </div>
   </footer>
 
+  <!-- تنظیمات Ruffle برای حفظ ابعاد اصلی بازی (جلوگیری از بهم‌ریختگی چپ و راست) -->
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      letterbox: "on",
+      scale: "showAll",
+      backgroundColor: "#03060c"
+    };
+  </script>
   <!-- لود کردن شبیه‌ساز متن‌باز Ruffle از CDN -->
   <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
   <script src="js/main.js"></script>
@@ -165,8 +180,15 @@
     const nowPlaying = document.getElementById("now-playing");
     const fileInput = document.getElementById("swf-file-input");
     const gamesGrid = document.getElementById("games-grid");
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
 
     let activePlayer = null;
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (ruffleContainer.requestFullscreen) {
+        ruffleContainer.requestFullscreen();
+      }
+    });
 
     function mountRuffleAndPlay(urlOrBuffer, label, isBinary = false) {
       if (!window.RufflePlayer) {
@@ -180,6 +202,7 @@
       ruffleContainer.appendChild(activePlayer);
 
       nowPlaying.textContent = `در حال اجرا: ${label}`;
+      fullscreenBtn.style.display = "inline-flex";
 
       if (isBinary) {
         activePlayer.load({ data: urlOrBuffer });
