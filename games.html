@@ -463,7 +463,9 @@
         : activePlayer.load({
             url: encodeURI(urlOrBuffer),
             base: encodeURI(urlOrBuffer.slice(0, urlOrBuffer.lastIndexOf("/") + 1)),
-            allowScriptAccess: true
+            allowScriptAccess: true,
+            allowNetworking: "all",
+            upgradeToHttps: false
           });
 
       if (loadPromise && typeof loadPromise.catch === "function") {
