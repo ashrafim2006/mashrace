@@ -41,12 +41,13 @@
     }
 
     .toolbar {
+      max-width: 760px;
+      margin: 0 auto 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 28px;
     }
 
     .file-upload-label {
@@ -55,6 +56,51 @@
 
     #swf-file-input {
       display: none;
+    }
+
+    /* بخش اجرای فایل از سیستم در پایین صفحه */
+    .local-swf-section {
+      margin-top: 48px;
+      text-align: center;
+    }
+
+    .local-swf-card {
+      display: none;
+      max-width: 640px;
+      margin: 20px auto 0;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .local-swf-card.visible {
+      display: block;
+    }
+
+    .swf-dropzone {
+      margin-top: 16px;
+      padding: 28px 18px;
+      border: 2px dashed rgba(34, 211, 238, 0.35);
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.55);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .swf-dropzone.dragover {
+      border-color: var(--neon-pink);
+      background: rgba(244, 63, 142, 0.08);
+    }
+
+    .powered-note {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: left;
+      direction: ltr;
     }
 
     /* پنل اطلاعات بازی زیر کادر اجرا */
@@ -208,28 +254,17 @@
   <main class="section">
     <div class="container">
       <div class="section-header">
-        <span class="badge" style="margin-bottom: 12px;">قدرت‌گرفته از Ruffle WebAssembly</span>
         <h2>آرشیو <span>بازی‌های فلش (SWF)</span></h2>
-        <p>
-          این صفحه فایل‌های فلش (با پسوند <code>.swf</code>) را مستقیماً در مرورگر اجرا می‌کند.
-          فایل‌های بازی خودتان را داخل پوشه <code>games/</code> بگذارید یا همین الان یک فایل <code>.swf</code> از سیستم انتخاب کنید.
-        </p>
       </div>
 
-      <!-- ابزار انتخاب فایل لوکال و وضعیت -->
+      <!-- نوار وضعیت و دکمه تمام‌صفحه بالای کادر بازی -->
       <div class="toolbar">
         <div id="now-playing" style="color: var(--neon-cyan); font-weight: 600;">
           هیچ بازی‌ای در حال اجرا نیست
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <button id="fullscreen-btn" class="btn btn-primary" type="button" style="display: none;">
-            تمام‌صفحه
-          </button>
-          <label for="swf-file-input" class="btn btn-outline file-upload-label">
-            اجرای فایل .swf از سیستم خودتان
-          </label>
-          <input id="swf-file-input" type="file" accept=".swf" />
-        </div>
+        <button id="fullscreen-btn" class="btn btn-primary" type="button" style="display: none;">
+          تمام‌صفحه
+        </button>
       </div>
 
       <!-- صفحه نمایش شبیه‌ساز فلش -->
@@ -254,9 +289,34 @@
           <div class="details-label">خلاصه داستان و توضیحات</div>
           <p id="game-story" class="story-text"></p>
         </div>
+        <div class="powered-note">Powered by Ruffle WebAssembly</div>
       </section>
 
       <div id="games-grid" class="games-grid"></div>
+
+      <!-- اجرای فایل .swf از سیستم کاربر در پایین صفحه -->
+      <section class="local-swf-section">
+        <button id="toggle-local-card" class="btn btn-outline" type="button">
+          اجرای فایل .swf از سیستم خودتان
+        </button>
+
+        <div id="local-swf-card" class="local-swf-card" aria-live="polite">
+          <h3 style="margin-bottom: 8px;">اجرای مستقیم فایل فلش (.swf)</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            این ابزار فایل‌های فلش (با پسوند <code>.swf</code>) را مستقیماً و بدون نیاز به نصب Adobe Flash در مرورگر اجرا می‌کند.
+          </p>
+
+          <div id="swf-dropzone" class="swf-dropzone">
+            <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.9rem;">
+              فایل <code>.swf</code> را اینجا بکشید و رها کنید یا از دکمه زیر انتخاب کنید
+            </p>
+            <label for="swf-file-input" class="btn btn-primary file-upload-label">
+              انتخاب فایل .swf
+            </label>
+            <input id="swf-file-input" type="file" accept=".swf" />
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -342,6 +402,9 @@
     const gameDetails = document.getElementById("game-details");
     const gameControls = document.getElementById("game-controls");
     const gameStory = document.getElementById("game-story");
+    const toggleLocalCardBtn = document.getElementById("toggle-local-card");
+    const localSwfCard = document.getElementById("local-swf-card");
+    const swfDropzone = document.getElementById("swf-dropzone");
 
     let activePlayer = null;
     let activeCard = null;
@@ -399,9 +462,7 @@
       }
     }
 
-    // اجرای فایل .swf از سیستم کاربر (برای تست سریع)
-    fileInput.addEventListener("change", async (event) => {
-      const file = event.target.files[0];
+    async function loadLocalSwfFile(file) {
       if (!file) return;
 
       if (activeCard) {
@@ -411,6 +472,37 @@
 
       const buffer = await file.arrayBuffer();
       mountRuffleAndPlay(new Uint8Array(buffer), file.name, true, null);
+      ruffleContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // باز و بسته کردن کارت بارگذاری فایل از سیستم
+    toggleLocalCardBtn.addEventListener("click", () => {
+      const isVisible = localSwfCard.classList.toggle("visible");
+      if (isVisible) {
+        localSwfCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    // اجرای فایل .swf از سیستم کاربر
+    fileInput.addEventListener("change", (event) => {
+      loadLocalSwfFile(event.target.files[0]);
+    });
+
+    // پشتیبانی از کشیدن و رها کردن (Drag & Drop)
+    swfDropzone.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      swfDropzone.classList.add("dragover");
+    });
+
+    swfDropzone.addEventListener("dragleave", () => {
+      swfDropzone.classList.remove("dragover");
+    });
+
+    swfDropzone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      swfDropzone.classList.remove("dragover");
+      const file = event.dataTransfer.files[0];
+      loadLocalSwfFile(file);
     });
 
     // ساخت کارت‌های مینیمال و مربعی بازی در صفحه
