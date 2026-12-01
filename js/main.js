@@ -3,7 +3,9 @@
   const THEMES = [
     { id: "neon", label: "تم نئون" },
     { id: "day", label: "تم روز" },
-    { id: "night", label: "تم شب" }
+    { id: "classic", label: "تم کلاسیک" },
+    { id: "night", label: "تم شب" },
+    { id: "black", label: "تم مشکی" }
   ];
 
   const savedTheme = localStorage.getItem("mashrace-theme") || "neon";
