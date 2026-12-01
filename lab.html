@@ -278,6 +278,20 @@
       line-height: 1.8;
     }
 
+    .bjt-controls { display: grid; gap: 16px; }
+    .bjt-input { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .bjt-toggle { min-width: 118px; border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 16px; background: #0b1324; color: var(--text-muted); font: inherit; font-weight: 800; cursor: pointer; }
+    .bjt-toggle.high { color: #4ade80; border-color: #22c55e; background: rgba(34,197,94,.14); box-shadow: 0 0 18px rgba(34,197,94,.2); }
+    .bjt-range { width: 100%; accent-color: var(--neon-cyan); }
+    .bjt-circuit { overflow-x: auto; background: #040811; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px; direction: ltr; }
+    .bjt-circuit svg { display: block; width: 100%; min-width: 480px; max-width: 720px; margin: auto; }
+    .bjt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .bjt-stat { padding: 12px; border: 1px solid var(--card-border); border-radius: 10px; background: rgba(15,23,42,.55); text-align: center; }
+    .bjt-stat strong { display: block; color: var(--neon-cyan); font-size: 1.05rem; direction: ltr; }
+    .bjt-stat span { color: var(--text-muted); font-size: .82rem; }
+    .bjt-explain { margin-top: 14px; padding: 12px 14px; border-radius: 10px; line-height: 1.8; background: rgba(34,211,238,.06); border: 1px solid rgba(34,211,238,.2); }
+    .bjt-note { color: var(--text-muted); font-size: .84rem; line-height: 1.8; margin-top: 12px; }
+
     @media (max-width: 900px) {
       .lab-workspace {
         grid-template-columns: 1fr;
@@ -319,6 +333,14 @@
             <h3>گیت‌های مدار منطقی و ترانزیستورها</h3>
             <p style="color: var(--text-muted); font-size: 0.92rem;">
               تست ۸ گیت اصلی با ورودی‌های ۰ و ۱، جدول درستی زنده و نمایش مدار داخلی CMOS.
+            </p>
+          </button>
+
+          <button type="button" class="card exp-card" data-exp="exp-npn-switch">
+            <span class="badge">مدار ترانزیستوری</span>
+            <h3>ترانزیستور NPN به‌عنوان کلید</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              روشن و خاموش کردن LED، مشاهدهٔ جریان بیس و کلکتور و بررسی ناحیهٔ کاری ترانزیستور.
             </p>
           </button>
 
@@ -404,6 +426,38 @@
         </section>
       </div>
       </section>
+
+      <section id="exp-npn-switch" class="exp-view">
+        <div class="back-bar">
+          <div><h2>آزمایش <span>ترانزیستور NPN به‌عنوان کلید</span></h2></div>
+          <button class="btn btn-outline back-to-hub" type="button">بازگشت به لیست آزمایش‌ها</button>
+        </div>
+        <div class="lab-workspace">
+          <section class="panel">
+            <div class="panel-title"><span>کنترل ورودی و مقاومت بیس</span><span class="formula-pill">VCC = 5V</span></div>
+            <div class="bjt-controls">
+              <div class="bjt-input"><div><strong>ولتاژ ورودی بیس</strong><div style="color:var(--text-muted);font-size:.85rem">برای روشن و خاموش کردن ترانزیستور تغییرش بده.</div></div><button id="bjt-input-toggle" class="bjt-toggle" type="button" aria-pressed="false">ورودی: ۰ ولت</button></div>
+              <label for="bjt-rb"><strong>مقاومت بیس:</strong> <span id="bjt-rb-value" dir="ltr">10 kΩ</span></label>
+              <input id="bjt-rb" class="bjt-range" type="range" min="1000" max="100000" step="1000" value="10000" aria-label="مقاومت بیس بر حسب اهم">
+              <div style="display:flex;justify-content:space-between;color:var(--text-muted);font-size:.8rem" dir="ltr"><span>1 kΩ</span><span>100 kΩ</span></div>
+            </div>
+            <div class="bjt-stats" aria-live="polite">
+              <div class="bjt-stat"><strong id="bjt-state">قطع</strong><span>وضعیت ترانزیستور</span></div>
+              <div class="bjt-stat"><strong id="bjt-ib">0 mA</strong><span>جریان بیس</span></div>
+              <div class="bjt-stat"><strong id="bjt-ic">0 mA</strong><span>جریان کلکتور</span></div>
+              <div class="bjt-stat"><strong id="bjt-vce">5.00 V</strong><span>ولتاژ VCE</span></div>
+              <div class="bjt-stat"><strong>330 Ω</strong><span>مقاومت کلکتور</span></div>
+              <div class="bjt-stat"><strong>100</strong><span>بهرهٔ جریان فرضی β</span></div>
+            </div>
+            <div id="bjt-explain" class="bjt-explain" aria-live="polite"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><span>مدار کلیدزنی NPN</span><span id="bjt-led-label" class="formula-pill">LED خاموش</span></div>
+            <div id="bjt-circuit" class="bjt-circuit"></div>
+            <p class="bjt-note">مدل آموزشی ساده‌شدهٔ جریان مستقیم است: افت LED برابر ۲V، افت VBE برابر ۰٫۷V و افت اشباع VCE برابر ۰٫۲V فرض شده‌اند. مدل، رفتار واقعی قطعه و تغییرات دما یا فرکانس را شبیه‌سازی نمی‌کند.</p>
+          </section>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -417,7 +471,7 @@
   <script>
     // ناوبری بین کارت‌های آزمایشگاه و صفحه هر آزمایش
     const labHub = document.getElementById("lab-hub");
-    const backToHubBtn = document.getElementById("back-to-hub");
+    const backToHubBtns = document.querySelectorAll(".back-to-hub, #back-to-hub");
 
     document.querySelectorAll(".exp-card[data-exp]").forEach((card) => {
       card.addEventListener("click", () => {
@@ -430,13 +484,13 @@
       });
     });
 
-    if (backToHubBtn) {
+    backToHubBtns.forEach((backToHubBtn) => {
       backToHubBtn.addEventListener("click", () => {
         document.querySelectorAll(".exp-view").forEach((v) => v.classList.remove("active"));
         labHub.style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-    }
+    });
 
     const GATES = {
       NOT: {
@@ -803,6 +857,79 @@
       renderCmosCircuit(currentGate, inA, inB, outY);
     }
 
+    const bjtInputToggle = document.getElementById("bjt-input-toggle");
+    const bjtRb = document.getElementById("bjt-rb");
+    let bjtInputHigh = false;
+
+    function renderBjtExperiment() {
+      const rb = Number(bjtRb.value);
+      const vin = bjtInputHigh ? 5 : 0;
+      const vbe = 0.7;
+      const vcesat = 0.2;
+      const ledDrop = 2;
+      const rc = 330;
+      const beta = 100;
+      const ib = Math.max((vin - vbe) / rb, 0);
+      const loadCurrent = (5 - ledDrop - vcesat) / rc;
+      const requestedIc = beta * ib;
+      const cutoff = ib === 0;
+      const saturated = !cutoff && requestedIc >= loadCurrent;
+      const ic = cutoff ? 0 : Math.min(requestedIc, loadCurrent);
+      const vce = cutoff ? 5 : saturated ? vcesat : 5 - ledDrop - ic * rc;
+      const state = cutoff ? "قطع" : saturated ? "اشباع" : "فعال";
+      const on = !cutoff;
+      const currentColor = on ? "#22c55e" : "#475569";
+      const baseColor = bjtInputHigh ? "#22c55e" : "#475569";
+
+      document.getElementById("bjt-rb-value").textContent = rb >= 1000 ? `${(rb / 1000).toFixed(rb % 1000 ? 1 : 0)} kΩ` : `${rb} Ω`;
+      document.getElementById("bjt-state").textContent = state;
+      document.getElementById("bjt-ib").textContent = `${(ib * 1000).toFixed(2)} mA`;
+      document.getElementById("bjt-ic").textContent = `${(ic * 1000).toFixed(2)} mA`;
+      document.getElementById("bjt-vce").textContent = `${vce.toFixed(2)} V`;
+      document.getElementById("bjt-led-label").textContent = on ? "LED روشن" : "LED خاموش";
+      bjtInputToggle.textContent = `ورودی: ${vin} ولت`;
+      bjtInputToggle.classList.toggle("high", bjtInputHigh);
+      bjtInputToggle.setAttribute("aria-pressed", String(bjtInputHigh));
+      document.getElementById("bjt-explain").innerHTML = cutoff
+        ? "با ورودی صفر، پیوند بیس-امیتر روشن نمی‌شود. ترانزیستور در ناحیهٔ <strong>قطع</strong> است و جریانی از کلکتور و LED عبور نمی‌کند."
+        : saturated
+          ? `جریان بیسِ حدود <strong>${(ib * 1000).toFixed(2)} mA</strong> برای بار کافی است؛ ترانزیستور وارد ناحیهٔ <strong>اشباع</strong> شده و LED روشن است.`
+          : `جریان بیس برای اشباع بار کافی نیست. ترانزیستور در ناحیهٔ <strong>فعال</strong> است؛ با کم کردن مقاومت بیس، جریان بیس بیشتر می‌شود.`;
+
+      document.getElementById("bjt-circuit").innerHTML = `
+        <svg viewBox="0 0 680 390" role="img" aria-label="مدار کلیدزنی ترانزیستور NPN با LED">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M480 45 V75 M480 145 V165 M480 200 V225 H325" stroke="${currentColor}" stroke-width="5"/>
+            <path d="M480 45 H325 M325 185 H410 V165" stroke="${currentColor}" stroke-width="5"/>
+            <path d="M70 200 H128 M182 200 H250" stroke="${baseColor}" stroke-width="5"/>
+            <path d="M250 200 H275" stroke="${baseColor}" stroke-width="5"/>
+            <path d="M325 215 V300" stroke="${currentColor}" stroke-width="5"/>
+            <path d="M275 170 L325 190 V210 L275 230 Z" fill="#0b1324" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M325 185 H350 M325 215 V300 M275 200 H250" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M128 200 l7 -10 l10 20 l10 -20 l10 20 l10 -20 l7 10" stroke="#facc15" stroke-width="3"/>
+            <path d="M480 75 l-10 7 l20 10 l-20 10 l20 10 l-20 10 l10 7" stroke="#facc15" stroke-width="3"/>
+          </g>
+          <g font-family="sans-serif" font-size="16" font-weight="700">
+            <text x="286" y="34" fill="#4ade80">+5V</text><text x="495" y="104" fill="#94a3b8">RC 330Ω</text>
+            <text x="495" y="186" fill="#f1f5f9">LED</text>
+            <text x="170" y="185" fill="#f1f5f9">Vin</text><text x="122" y="238" fill="#94a3b8">RB ${(rb / 1000).toFixed(rb % 1000 ? 1 : 0)}kΩ</text>
+            <text x="365" y="205" fill="#f1f5f9">NPN</text><text x="333" y="182" fill="#94a3b8">C</text><text x="333" y="237" fill="#94a3b8">E</text>
+            <text x="311" y="326" fill="#94a3b8">GND</text>
+          </g>
+          <circle cx="480" cy="183" r="18" fill="${on ? "rgba(74,222,128,.35)" : "#0b1324"}" stroke="${on ? "#4ade80" : "#64748b"}" stroke-width="4"/>
+          <circle cx="480" cy="183" r="7" fill="${on ? "#86efac" : "#334155"}"/>
+          <path d="M501 173 l13 -10 M505 188 l14 -2" stroke="${on ? "#4ade80" : "#475569"}" stroke-width="3"/>
+          <line x1="325" y1="300" x2="325" y2="315" stroke="#f43f8e" stroke-width="4"/><line x1="309" y1="315" x2="341" y2="315" stroke="#f43f8e" stroke-width="4"/><line x1="314" y1="323" x2="336" y2="323" stroke="#f43f8e" stroke-width="3"/><line x1="320" y1="331" x2="330" y2="331" stroke="#f43f8e" stroke-width="2"/>
+          <text x="370" y="375" fill="#94a3b8" font-family="sans-serif" font-size="13">مدار آموزشی با مدل ساده‌شدهٔ DC</text>
+        </svg>`;
+    }
+
+    bjtInputToggle.addEventListener("click", () => {
+      bjtInputHigh = !bjtInputHigh;
+      renderBjtExperiment();
+    });
+    bjtRb.addEventListener("input", renderBjtExperiment);
+    renderBjtExperiment();
     renderAll();
   </script>
 </body>
