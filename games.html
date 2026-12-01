@@ -362,9 +362,9 @@
         cover: "assets/games/aagha-pahlavoon.png",
         controls: [
           { key: "Arrow Keys", action: "حرکت و پرش" },
-          { key: "Space / Z / X", action: "ضربه و حمله" }
+          { key: "Space", action: "ضربه و حمله" }
         ],
-        story: "یک بازی اکشن و ماجراجویی کلاسیک که در آن باید در نقش یک جنگجوی قدرتمند وارد سرزمین‌های پرخطر شوید، با هیولاها و نگهبانان مبارزه کنید و مراحل چالش‌برانگیز را یکی پس از دیگری پشت سر بگذارید."
+        story: "اودین در سرزمین آزگارد، همراه با دو کلاغش هوگین و مونین، از تخم طلایی‌رنگ و جادویی محافظت می‌کند. از سال‌های بسیار دور، نگهبانان و سربازان اودین در همهٔ جهان‌ها مراقب این تخم بوده‌اند؛ تخمی که بنا بر افسانه‌ها تمام خرد، دانش و حکمت را در خود جای داده است. آقا پهلوون سفری خطرناک و بی‌بازگشت را از میدگارد آغاز می‌کند، از بیفروست می‌گذرد و راهی آزگارد می‌شود. او باید تخم طلایی را پیدا کند و اودین را شکست دهد تا به خرد و دانش افسانه‌ای آن دست یابد."
       },
       {
         title: "قلعه فرشتگان",
@@ -381,10 +381,9 @@
         file: "games/97.swf",
         cover: "assets/games/alexander.png",
         controls: [
-          { key: "Arrow Keys / WASD", action: "حرکت در محیط" },
-          { key: "Mouse / Space", action: "حمله و تعامل" }
+          { key: "", action: "بازی با ماوس مدیریت می‌شود" }
         ],
-        story: "یک بازی نوستالژیک و قدیمی از کلکسیون بازی‌های فلش فارسی‌زبان که پر از چالش‌های کلاسیک و خاطرات گیمرهای قدیمی است."
+        story: "در سال ۳۳۴ پیش از میلاد، اسکندر مقدونی لشکرکشی بزرگ خود را آغاز کرد و در سال‌های بعد سرزمین‌های بسیاری را فتح کرد. حالا شما در نقش اسکندر، فرماندهی ارتش را بر عهده می‌گیرید؛ نیروها را مدیریت می‌کنید، نبردها را فرماندهی می‌کنید و با پیروزی در جنگ‌ها، قلمرو خود را گسترش می‌دهید تا برای فتح جهان بکوشید."
       }
     ];
 
@@ -420,13 +419,14 @@
         const item = document.createElement("div");
         item.className = "control-item";
 
-        const keyEl = document.createElement("kbd");
-        keyEl.textContent = ctrl.key;
-
         const actionEl = document.createElement("span");
         actionEl.textContent = ctrl.action;
-
-        item.append(keyEl, actionEl);
+        if (ctrl.key) {
+          const keyEl = document.createElement("kbd");
+          keyEl.textContent = ctrl.key;
+          item.append(keyEl);
+        }
+        item.append(actionEl);
         gameControls.appendChild(item);
       });
 

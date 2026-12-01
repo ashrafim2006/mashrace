@@ -291,11 +291,31 @@
     .bjt-stat span { color: var(--text-muted); font-size: .82rem; }
     .bjt-explain { margin-top: 14px; padding: 12px 14px; border-radius: 10px; line-height: 1.8; background: rgba(34,211,238,.06); border: 1px solid rgba(34,211,238,.2); }
     .bjt-note { color: var(--text-muted); font-size: .84rem; line-height: 1.8; margin-top: 12px; }
+    .ohm-workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; direction: ltr; }
+    .ohm-workspace > .panel { direction: rtl; }
+    .ohm-controls { display: grid; gap: 16px; }
+    .ohm-control { display: grid; gap: 8px; }
+    .ohm-control-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ohm-control label { display: flex; justify-content: space-between; gap: 12px; }
+    .ohm-control output { color: var(--neon-cyan); direction: ltr; font-weight: 800; }
+    .ohm-range { width: 100%; accent-color: var(--neon-cyan); }
+    .ohm-range:disabled { opacity: .4; }
+    .ohm-lock { border: 1px solid var(--card-border); border-radius: 8px; background: rgba(15,23,42,.7); color: var(--text-muted); padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
+    .ohm-lock[aria-pressed="true"] { color: var(--neon-pink); border-color: var(--neon-pink); background: rgba(244,63,142,.1); }
+    .ohm-lock-hint { color: var(--text-muted); font-size: .82rem; line-height: 1.8; margin-top: 16px; }
+    .ohm-circuit { overflow-x: auto; background: #040811; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px; direction: ltr; }
+    .ohm-circuit svg { display: block; width: 100%; min-width: 470px; max-width: 700px; height: auto; margin: auto; }
+    .ohm-reading-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .ohm-reading { padding: 12px 8px; border: 1px solid var(--card-border); border-radius: 10px; text-align: center; background: rgba(15,23,42,.55); }
+    .ohm-reading strong { display: block; color: var(--neon-cyan); direction: ltr; }
+    .ohm-reading span { font-size: .82rem; color: var(--text-muted); }
+    .ohm-equation { margin-top: 14px; text-align: center; font-size: 1.1rem; color: var(--neon-pink); direction: ltr; }
 
     @media (max-width: 900px) {
       .lab-workspace {
         grid-template-columns: 1fr;
       }
+      .ohm-workspace { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -341,6 +361,14 @@
             <h3>ترانزیستور NPN به‌عنوان کلید</h3>
             <p style="color: var(--text-muted); font-size: 0.92rem;">
               روشن و خاموش کردن LED، مشاهدهٔ جریان بیس و کلکتور و بررسی ناحیهٔ کاری ترانزیستور.
+            </p>
+          </button>
+
+          <button type="button" class="card exp-card" data-exp="exp-ohms-law">
+            <span class="badge">مدار الکتریکی</span>
+            <h3>قانون اهم؛ ولتاژ، جریان و مقاومت</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              ولتاژ و مقاومت را با اهرم‌ها تنظیم کن و تغییر جریان را در مدار و آمپرمتر ببین.
             </p>
           </button>
 
@@ -455,6 +483,37 @@
             <div class="panel-title"><span>مدار کلیدزنی NPN</span><span id="bjt-led-label" class="formula-pill">LED خاموش</span></div>
             <div id="bjt-circuit" class="bjt-circuit"></div>
             <p class="bjt-note">مدل آموزشی ساده‌شدهٔ جریان مستقیم است: افت LED برابر ۲V، افت VBE برابر ۰٫۷V و افت اشباع VCE برابر ۰٫۲V فرض شده‌اند. مدل، رفتار واقعی قطعه و تغییرات دما یا فرکانس را شبیه‌سازی نمی‌کند.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="exp-ohms-law" class="exp-view">
+        <div class="back-bar">
+          <div><h2>آزمایش <span>قانون اهم</span></h2></div>
+          <button class="btn btn-outline back-to-hub" type="button">بازگشت به لیست آزمایش‌ها</button>
+        </div>
+        <div class="ohm-workspace">
+          <section class="panel">
+            <div class="panel-title"><span>مدار قانون اهم</span><span class="formula-pill">V = I × R</span></div>
+            <p style="color:var(--text-muted);line-height:1.8">ولتاژ منبع و مقاومت را تغییر بده؛ آمپرمتر مقدار جریان مدار را زنده نشان می‌دهد.</p>
+            <div id="ohm-circuit" class="ohm-circuit"></div>
+            <p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-top:10px">سرعت انیمیشن، کم‌وزیادشدن جریان را نشان می‌دهد؛ کم‌شدن درخشش ذرات در مقاومت، انتقال انرژی الکتریکی به گرما را به‌صورت آموزشی نمایش می‌دهد.</p>
+            <div class="ohm-reading-grid" aria-live="polite">
+              <div class="ohm-reading"><strong id="ohm-read-v">12.0 V</strong><span>ولتاژ منبع</span></div>
+              <div class="ohm-reading"><strong id="ohm-read-r">12 Ω</strong><span>مقاومت</span></div>
+              <div class="ohm-reading"><strong id="ohm-read-i">1.00 A</strong><span>جریان آمپرمتر</span></div>
+            </div>
+            <div id="ohm-equation" class="ohm-equation">I = V ÷ R</div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><span>تنظیم مدار</span><span class="formula-pill">اهرم‌های کشویی</span></div>
+            <div id="ohm-controls" class="ohm-controls">
+              <div class="ohm-control"><div class="ohm-control-head"><label for="ohm-v"><strong>ولتاژ منبع (V)</strong><output id="ohm-v-value">12.0 V</output></label><button class="ohm-lock" type="button" data-lock="v" aria-pressed="false">قفل</button></div><input id="ohm-v" class="ohm-range" type="range" min="0.1" max="24" step="any" value="12"></div>
+              <div class="ohm-control"><div class="ohm-control-head"><label for="ohm-i"><strong>جریان (I)</strong><output id="ohm-i-value">120.0 mA</output></label><button class="ohm-lock" type="button" data-lock="i" aria-pressed="false">قفل</button></div><input id="ohm-i" class="ohm-range" type="range" min="0.001" max="2.4" step="any" value="0.12"></div>
+              <div class="ohm-control"><div class="ohm-control-head"><label for="ohm-r"><strong>مقاومت (R)</strong><output id="ohm-r-value">100 Ω</output></label><button class="ohm-lock" type="button" data-lock="r" aria-pressed="false">قفل</button></div><input id="ohm-r" class="ohm-range" type="range" min="0.01" max="2400" step="any" value="100"></div>
+            </div>
+            <p id="ohm-lock-hint" class="ohm-lock-hint" aria-live="polite"></p>
+            <p style="color:var(--text-muted);font-size:.86rem;line-height:1.8;margin-top:16px">ولت‌متر دو سر مقاومت، اختلاف پتانسیل را می‌سنجد و آمپرمتر در مسیر سری، جریان را اندازه می‌گیرد. مدل منبع و مقاومت ایده‌آل است.</p>
           </section>
         </div>
       </section>
@@ -930,6 +989,130 @@
     });
     bjtRb.addEventListener("input", renderBjtExperiment);
     renderBjtExperiment();
+
+    const ohmInputs = {
+      v: document.getElementById("ohm-v"),
+      i: document.getElementById("ohm-i"),
+      r: document.getElementById("ohm-r")
+    };
+    const ohmValues = { v: 12, i: 0.12, r: 100 };
+    const ohmLocked = new Set();
+    const ohmLabels = { v: "ولتاژ", i: "جریان", r: "مقاومت" };
+
+    function renderOhmsLaw() {
+      const { v: voltage, i: current, r: resistance } = ohmValues;
+      const unlocked = Object.keys(ohmInputs).filter((key) => !ohmLocked.has(key));
+      Object.keys(ohmInputs).forEach((key) => {
+        const input = ohmInputs[key];
+        input.value = String(ohmValues[key]);
+        input.disabled = ohmLocked.has(key) || unlocked.length < 2;
+        const button = document.querySelector(`[data-lock="${key}"]`);
+        const locked = ohmLocked.has(key);
+        button.textContent = locked ? "قفل‌شده" : "قفل";
+        button.setAttribute("aria-pressed", String(locked));
+      });
+      const currentText = current < 1 ? `${(current * 1000).toFixed(1)} mA` : `${current.toFixed(2)} A`;
+      const resistanceText = `${Number.isInteger(resistance) ? resistance : resistance.toFixed(1)} Ω`;
+      const wireColor = current > 0 ? "#22c55e" : "#475569";
+      const resistanceSlider = Number(ohmInputs.r.max) - Number(ohmInputs.r.min);
+      const resistanceRatio = Math.max(0, Math.min(1, (resistance - Number(ohmInputs.r.min)) / resistanceSlider));
+      const zigzags = 2 + Math.round(resistanceRatio * 10);
+      const resistorStart = 220;
+      const resistorEnd = 380;
+      const resistorPathParts = [`M${resistorStart} 75`];
+      for (let point = 1; point <= zigzags * 2; point += 1) {
+        const x = resistorStart + ((resistorEnd - resistorStart) * point) / (zigzags * 2 + 1);
+        const y = point % 2 ? 56 : 94;
+        resistorPathParts.push(`L${x.toFixed(1)} ${y}`);
+      }
+      resistorPathParts.push(`L${resistorEnd} 75`);
+      const resistorPath = resistorPathParts.join(" ");
+      const electronPath = `M90 75 H220 ${resistorPath.replace(/^M220 75/, "")} H500 V255 H300 H90 V75`;
+      const motionDuration = current > 0 ? (4.5 / (1 + Math.sqrt(current))).toFixed(2) : "0";
+      const heatLevel = Math.min((voltage * current) / 24, 1);
+      const heatOpacity = current > 0 ? (0.15 + heatLevel * 0.65).toFixed(2) : "0";
+      const electrons = current > 0 ? Array.from({ length: 3 }, (_, index) => {
+        const delay = (-(Number(motionDuration) * index / 3)).toFixed(2);
+        return `<circle r="5" fill="#86efac"><animateMotion dur="${motionDuration}s" begin="${delay}s" repeatCount="indefinite" path="${electronPath}"/><animate attributeName="fill" values="#86efac;#facc15;#64748b;#64748b;#86efac" keyTimes="0;.12;.36;.72;1" dur="${motionDuration}s" begin="${delay}s" repeatCount="indefinite"/></circle>`;
+      }).join("") : "";
+
+      document.getElementById("ohm-v-value").textContent = `${voltage.toFixed(1)} V`;
+      document.getElementById("ohm-i-value").textContent = currentText;
+      document.getElementById("ohm-r-value").textContent = resistanceText;
+      document.getElementById("ohm-read-v").textContent = `${voltage.toFixed(1)} V`;
+      document.getElementById("ohm-read-r").textContent = resistanceText;
+      document.getElementById("ohm-read-i").textContent = currentText;
+      document.getElementById("ohm-equation").textContent = `I = ${voltage.toFixed(1)} V ÷ ${resistanceText} = ${currentText}`;
+      document.getElementById("ohm-lock-hint").textContent = ohmLocked.size === 3
+        ? "هر سه مقدار قفل‌اند؛ برای تغییر مدار، یکی از قفل‌ها را باز کن."
+        : ohmLocked.size === 2
+          ? "دو کمیت قفل‌اند؛ مقدار سوم از قانون اهم محاسبه می‌شود. برای تغییر، یکی از قفل‌ها را باز کن."
+        : ohmLocked.size === 1
+          ? `${ohmLabels[[...ohmLocked][0]]} ثابت می‌ماند؛ با تغییر یکی از دو اهرم دیگر، اهرم بدون قفل باقی‌مانده بر اساس V = I × R محاسبه می‌شود.`
+          : "با تغییر ولتاژ یا مقاومت، جریان محاسبه می‌شود؛ با تغییر جریان، مقاومت لازم برای ولتاژ فعلی محاسبه می‌شود. قفل‌ها مقدار انتخاب‌شده را ثابت نگه می‌دارند.";
+
+      document.getElementById("ohm-circuit").innerHTML = `
+        <svg viewBox="0 0 620 330" role="img" aria-label="مدار قانون اهم شامل منبع ولتاژ، مقاومت، آمپرمتر و ولت‌متر">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M90 75 H220 M380 75 H500 V255 H330 M270 255 H90 V190 M90 130 V75" stroke="${wireColor}" stroke-width="5"/>
+            <rect x="220" y="52" width="160" height="46" rx="8" fill="#16130c" stroke="#facc15" stroke-width="2"/>
+            <path d="${resistorPath}" stroke="#facc15" stroke-width="4"/>
+            <path d="M220 75 V150 L270 180 M380 75 V150 L330 180 M90 190 V255" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M90 130 H76 M90 190 H104" stroke="#f43f8e" stroke-width="4"/>
+            <circle cx="300" cy="180" r="30" fill="#0b1324" stroke="#22d3ee" stroke-width="4"/>
+            <circle cx="300" cy="255" r="30" fill="#0b1324" stroke="#22d3ee" stroke-width="4"/>
+          </g>
+          <g font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+            <text x="300" y="48" fill="#f1f5f9">R = ${resistanceText}</text>
+            <text x="300" y="187" fill="#22d3ee">V</text>
+            <text x="300" y="262" fill="#22d3ee">A</text>
+            <text x="45" y="165" fill="#f1f5f9">${voltage.toFixed(1)} V</text>
+            <text x="540" y="170" fill="#94a3b8">مدار سری</text>
+          </g>
+          <text x="90" y="115" fill="#f43f8e" font-family="sans-serif" font-size="15">+</text>
+          <text x="90" y="215" fill="#f43f8e" font-family="sans-serif" font-size="15">−</text>
+          ${electrons}
+          <path d="M250 45 Q240 35 250 26 M300 45 Q290 35 300 26 M350 45 Q340 35 350 26" fill="none" stroke="#fb923c" stroke-width="3" opacity="${heatOpacity}"/>
+          <text x="310" y="315" fill="#94a3b8" font-family="sans-serif" font-size="13" text-anchor="middle">افزایش مقاومت، جریان را کم می‌کند؛ انرژی در مقاومت به گرما تبدیل می‌شود</text>
+        </svg>`;
+    }
+
+    function setOhmValue(key, value) {
+      const input = ohmInputs[key];
+      const adjustedValue = Math.max(0.000001, value);
+      if (adjustedValue < Number(input.min)) input.min = String(adjustedValue);
+      if (adjustedValue > Number(input.max)) input.max = String(adjustedValue);
+      input.value = String(adjustedValue);
+      ohmValues[key] = Number(input.value);
+    }
+
+    function handleOhmSliderChange(changedKey) {
+      if (ohmLocked.has(changedKey)) return;
+      ohmValues[changedKey] = Number(ohmInputs[changedKey].value);
+      const unlocked = Object.keys(ohmInputs).filter((key) => !ohmLocked.has(key));
+      if (unlocked.length < 2) return;
+
+      const calculatedKey = unlocked.length === 2
+        ? unlocked.find((key) => key !== changedKey)
+        : (changedKey === "i" ? "r" : "i");
+      if (calculatedKey === "v") setOhmValue("v", ohmValues.i * ohmValues.r);
+      if (calculatedKey === "i") setOhmValue("i", ohmValues.v / ohmValues.r);
+      if (calculatedKey === "r") setOhmValue("r", ohmValues.v / ohmValues.i);
+      renderOhmsLaw();
+    }
+
+    Object.keys(ohmInputs).forEach((key) => {
+      ohmInputs[key].addEventListener("input", () => handleOhmSliderChange(key));
+    });
+    document.querySelectorAll(".ohm-lock").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.lock;
+        if (ohmLocked.has(key)) ohmLocked.delete(key);
+        else ohmLocked.add(key);
+        renderOhmsLaw();
+      });
+    });
+    renderOhmsLaw();
     renderAll();
   </script>
 </body>
