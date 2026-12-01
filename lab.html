@@ -14,6 +14,38 @@
       margin-bottom: 24px;
     }
 
+    .exp-card {
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-card.coming-soon {
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .exp-view {
+      display: none;
+    }
+
+    .exp-view.active {
+      display: block;
+    }
+
+    .back-bar {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .gate-tab {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -271,16 +303,48 @@
 
   <main class="section" aria-label="آزمایشگاه">
     <div class="container">
-      <div class="section-header">
-        <span class="badge" style="margin-bottom: 12px;">آزمایشگاه تعاملی مهندسی کامپیوتر</span>
-        <h2>آزمایشگاه <span>گیت‌های مدار منطقی و ترانزیستورها</span></h2>
-        <p>
-          یکی از ۸ گیت اصلی را انتخاب کنید، ورودی‌های <code>0</code> و <code>1</code> را تغییر دهید و هم‌زمان خروجی، جدول درستی و جانمایی ترانزیستورهای CMOS داخل گیت را ببینید.
-        </p>
-      </div>
+      <!-- صفحه انتخاب آزمایش‌ها (کارت‌ها) -->
+      <section id="lab-hub">
+        <div class="section-header">
+          <span class="badge" style="margin-bottom: 12px;">آزمایشگاه تعاملی مهندسی کامپیوتر</span>
+          <h2>آزمایشگاه <span>شبیه‌سازها</span></h2>
+          <p>
+            روی هر آزمایش کلیک کنید تا وارد محیط تعاملی آن شوید. آزمایش‌های جدید به سادگی به این لیست اضافه می‌شوند.
+          </p>
+        </div>
 
-      <!-- انتخاب گیت‌های هشت‌گانه -->
-      <div id="gate-tabs" class="lab-tabs" role="tablist" aria-label="انتخاب گیت منطقی"></div>
+        <div class="grid grid-3">
+          <button type="button" class="card exp-card" data-exp="exp-logic-gates">
+            <span class="badge">مدار منطقی</span>
+            <h3>گیت‌های مدار منطقی و ترانزیستورها</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              تست ۸ گیت اصلی با ورودی‌های ۰ و ۱، جدول درستی زنده و نمایش مدار داخلی CMOS.
+            </p>
+          </button>
+
+          <div class="card exp-card coming-soon">
+            <span class="badge">به زودی</span>
+            <h3>مبدل باینری و نمایشگر سون‌سگمنت</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              آزمایش بعدی برای تبدیل اعداد باینری ۴ بیتی به نمایشگر ۷ تکه.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- محیط آزمایش ۱: گیت‌های مدار منطقی -->
+      <section id="exp-logic-gates" class="exp-view">
+        <div class="back-bar">
+          <div>
+            <h2>آزمایشگاه <span>گیت‌های مدار منطقی و ترانزیستورها</span></h2>
+          </div>
+          <button id="back-to-hub" class="btn btn-outline" type="button">
+            بازگشت به لیست آزمایش‌ها
+          </button>
+        </div>
+
+        <!-- انتخاب گیت‌های هشت‌گانه -->
+        <div id="gate-tabs" class="lab-tabs" role="tablist" aria-label="انتخاب گیت منطقی"></div>
 
       <div class="lab-workspace">
         <!-- ستون اول: شبیه‌ساز گیت و جدول درستی -->
@@ -339,6 +403,7 @@
           <div id="cmos-explain" class="cmos-explain"></div>
         </section>
       </div>
+      </section>
     </div>
   </main>
 
@@ -350,6 +415,29 @@
 
   <script src="js/main.js"></script>
   <script>
+    // ناوبری بین کارت‌های آزمایشگاه و صفحه هر آزمایش
+    const labHub = document.getElementById("lab-hub");
+    const backToHubBtn = document.getElementById("back-to-hub");
+
+    document.querySelectorAll(".exp-card[data-exp]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const targetId = card.getAttribute("data-exp");
+        const targetView = document.getElementById(targetId);
+        if (!targetView) return;
+        labHub.style.display = "none";
+        targetView.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    if (backToHubBtn) {
+      backToHubBtn.addEventListener("click", () => {
+        document.querySelectorAll(".exp-view").forEach((v) => v.classList.remove("active"));
+        labHub.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
     const GATES = {
       NOT: {
         nameFa: "گیت NOT (معکوس‌کننده)",
