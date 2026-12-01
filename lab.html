@@ -3,8 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MASHRACE.IR | آزمایشگاه</title>
+  <meta name="description" content="آزمایشگاه تعاملی گیت‌های مدار منطقی و مدار ترانزیستوری CMOS در MASHRACE.IR" />
+  <title>MASHRACE.IR | آزمایشگاه مدار منطقی</title>
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .gate-tab {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      direction: ltr;
+    }
+
+    .gate-tab:hover {
+      border-color: var(--neon-cyan);
+      color: var(--text-main);
+    }
+
+    .gate-tab.active {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+    }
+
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .formula-pill {
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 142, 0.12);
+      border: 1px solid rgba(244, 63, 142, 0.4);
+      color: var(--neon-pink);
+      direction: ltr;
+    }
+
+    /* باکس تعاملی ورودی و خروجی گیت */
+    .gate-sim-box {
+      background: #040811;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      direction: ltr;
+      margin-bottom: 20px;
+    }
+
+    .io-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .bit-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      background: #0b1324;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: all 0.2s ease;
+    }
+
+    .bit-btn small {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .bit-btn.high {
+      border-color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    }
+
+    .output-led {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      background: #0b1324;
+      color: var(--text-muted);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: all 0.2s ease;
+    }
+
+    .output-led small {
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    .output-led.high {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.45);
+    }
+
+    .gate-symbol-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gate-symbol-wrap svg {
+      width: 100%;
+      max-width: 210px;
+      height: 120px;
+    }
+
+    /* جدول درستی */
+    .truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      direction: ltr;
+      text-align: center;
+      font-size: 0.92rem;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .truth-table th,
+    .truth-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .truth-table th {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .truth-table tr.active-row {
+      background: rgba(244, 63, 142, 0.18);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* مدار داخلی ترانزیستوری */
+    .cmos-stage {
+      background: #040811;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .cmos-stage svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+    }
+
+    .cmos-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-left: 6px;
+    }
+
+    .cmos-explain {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .lab-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -22,7 +269,78 @@
     </div>
   </header>
 
-  <main aria-label="آزمایشگاه"></main>
+  <main class="section" aria-label="آزمایشگاه">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge" style="margin-bottom: 12px;">آزمایشگاه تعاملی مهندسی کامپیوتر</span>
+        <h2>آزمایشگاه <span>گیت‌های مدار منطقی و ترانزیستورها</span></h2>
+        <p>
+          یکی از ۸ گیت اصلی را انتخاب کنید، ورودی‌های <code>0</code> و <code>1</code> را تغییر دهید و هم‌زمان خروجی، جدول درستی و جانمایی ترانزیستورهای CMOS داخل گیت را ببینید.
+        </p>
+      </div>
+
+      <!-- انتخاب گیت‌های هشت‌گانه -->
+      <div id="gate-tabs" class="lab-tabs" role="tablist" aria-label="انتخاب گیت منطقی"></div>
+
+      <div class="lab-workspace">
+        <!-- ستون اول: شبیه‌ساز گیت و جدول درستی -->
+        <section class="panel">
+          <div class="panel-title">
+            <span id="gate-name-fa">گیت منطقی</span>
+            <span id="gate-formula" class="formula-pill"></span>
+          </div>
+
+          <div class="gate-sim-box">
+            <div class="io-column" id="inputs-col">
+              <button id="btn-a" class="bit-btn" type="button" aria-label="تغییر ورودی A">
+                <small>IN A</small>
+                <span>0</span>
+              </button>
+              <button id="btn-b" class="bit-btn" type="button" aria-label="تغییر ورودی B">
+                <small>IN B</small>
+                <span>0</span>
+              </button>
+            </div>
+
+            <div id="gate-symbol-wrap" class="gate-symbol-wrap"></div>
+
+            <div class="io-column">
+              <div id="output-led" class="output-led">
+                <small>OUT Y</small>
+                <span>0</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="truth-table" aria-label="جدول درستی گیت">
+            <thead id="tt-head"></thead>
+            <tbody id="tt-body"></tbody>
+          </table>
+        </section>
+
+        <!-- ستون دوم: مدار داخلی ترانزیستوری (CMOS) -->
+        <section class="panel">
+          <div class="panel-title">
+            <span>مدار داخلی ترانزیستوری (CMOS)</span>
+            <span class="formula-pill" style="color: var(--neon-cyan); border-color: rgba(34,211,238,0.4); background: rgba(34,211,238,0.1);">
+              PMOS + NMOS
+            </span>
+          </div>
+
+          <div id="cmos-stage" class="cmos-stage"></div>
+
+          <div class="cmos-legend">
+            <span><i class="legend-dot" style="background: #22d3ee;"></i>ترانزیستور روشن (ON)</span>
+            <span><i class="legend-dot" style="background: #475569;"></i>ترانزیستور خاموش (OFF)</span>
+            <span><i class="legend-dot" style="background: #22c55e;"></i>مسیر ولتاژ بالا (1 / VDD)</span>
+            <span><i class="legend-dot" style="background: #f43f8e;"></i>مسیر زمین (0 / GND)</span>
+          </div>
+
+          <div id="cmos-explain" class="cmos-explain"></div>
+        </section>
+      </div>
+    </div>
+  </main>
 
   <footer>
     <div class="container" style="direction: ltr;">
@@ -31,5 +349,373 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    const GATES = {
+      NOT: {
+        nameFa: "گیت NOT (معکوس‌کننده)",
+        formula: "Y = ¬A",
+        inputs: 1,
+        fn: (a) => (a ? 0 : 1)
+      },
+      BUFFER: {
+        nameFa: "گیت BUFFER (بافر)",
+        formula: "Y = A",
+        inputs: 1,
+        fn: (a) => a
+      },
+      AND: {
+        nameFa: "گیت AND (و)",
+        formula: "Y = A · B",
+        inputs: 2,
+        fn: (a, b) => (a & b)
+      },
+      OR: {
+        nameFa: "گیت OR (یا)",
+        formula: "Y = A + B",
+        inputs: 2,
+        fn: (a, b) => (a | b)
+      },
+      NAND: {
+        nameFa: "گیت NAND (نقیض و)",
+        formula: "Y = ¬(A · B)",
+        inputs: 2,
+        fn: (a, b) => ((a & b) ? 0 : 1)
+      },
+      NOR: {
+        nameFa: "گیت NOR (نقیض یا)",
+        formula: "Y = ¬(A + B)",
+        inputs: 2,
+        fn: (a, b) => ((a | b) ? 0 : 1)
+      },
+      XOR: {
+        nameFa: "گیت XOR (یا انحصاری)",
+        formula: "Y = A ⊕ B",
+        inputs: 2,
+        fn: (a, b) => (a ^ b)
+      },
+      XNOR: {
+        nameFa: "گیت XNOR (هم‌ارزی)",
+        formula: "Y = ¬(A ⊕ B)",
+        inputs: 2,
+        fn: (a, b) => ((a ^ b) ? 0 : 1)
+      }
+    };
+
+    let currentGate = "AND";
+    let inA = 0;
+    let inB = 0;
+
+    const tabsEl = document.getElementById("gate-tabs");
+    const gateNameFa = document.getElementById("gate-name-fa");
+    const gateFormula = document.getElementById("gate-formula");
+    const btnA = document.getElementById("btn-a");
+    const btnB = document.getElementById("btn-b");
+    const outputLed = document.getElementById("output-led");
+    const symbolWrap = document.getElementById("gate-symbol-wrap");
+    const ttHead = document.getElementById("tt-head");
+    const ttBody = document.getElementById("tt-body");
+    const cmosStage = document.getElementById("cmos-stage");
+    const cmosExplain = document.getElementById("cmos-explain");
+
+    // ساخت تب‌های گیت‌های هشت‌گانه
+    Object.keys(GATES).forEach((key) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gate-tab" + (key === currentGate ? " active" : "");
+      btn.textContent = key;
+      btn.addEventListener("click", () => {
+        currentGate = key;
+        document.querySelectorAll(".gate-tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        renderAll();
+      });
+      tabsEl.appendChild(btn);
+    });
+
+    btnA.addEventListener("click", () => {
+      inA = inA ? 0 : 1;
+      renderAll();
+    });
+
+    btnB.addEventListener("click", () => {
+      inB = inB ? 0 : 1;
+      renderAll();
+    });
+
+    function wireColor(val) {
+      return val ? "#22c55e" : "#475569";
+    }
+
+    // رسم نماد استاندارد گیت منطقی
+    function renderGateSymbol(gateKey, a, b, y, singleInput) {
+      const cA = wireColor(a);
+      const cB = wireColor(b);
+      const cY = wireColor(y);
+
+      const inputLines = singleInput
+        ? `<line x1="8" y1="60" x2="60" y2="60" stroke="${cA}" stroke-width="4" stroke-linecap="round" />`
+        : `<line x1="8" y1="40" x2="62" y2="40" stroke="${cA}" stroke-width="4" stroke-linecap="round" />
+           <line x1="8" y1="80" x2="62" y2="80" stroke="${cB}" stroke-width="4" stroke-linecap="round" />`;
+
+      let shape = "";
+      let outX = 148;
+
+      if (gateKey === "BUFFER" || gateKey === "NOT") {
+        shape = `<polygon points="60,25 60,95 135,60" fill="#0f172a" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" />`;
+        outX = gateKey === "NOT" ? 149 : 135;
+      } else if (gateKey === "AND" || gateKey === "NAND") {
+        shape = `<path d="M 60 24 L 100 24 A 36 36 0 0 1 100 96 L 60 96 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />`;
+        outX = gateKey === "NAND" ? 150 : 136;
+      } else if (gateKey === "OR" || gateKey === "NOR") {
+        shape = `<path d="M 54 24 Q 74 60 54 96 L 92 96 Q 126 96 140 60 Q 126 24 92 24 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />`;
+        outX = gateKey === "NOR" ? 154 : 140;
+      } else {
+        // XOR / XNOR
+        shape = `
+          <path d="M 44 24 Q 64 60 44 96" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
+          <path d="M 56 24 Q 76 60 56 96 L 94 96 Q 128 96 142 60 Q 128 24 94 24 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />`;
+        outX = gateKey === "XNOR" ? 156 : 142;
+      }
+
+      const bubble = ["NOT", "NAND", "NOR", "XNOR"].includes(gateKey)
+        ? `<circle cx="${outX - 7}" cy="60" r="7" fill="#040811" stroke="#f43f8e" stroke-width="3" />`
+        : "";
+
+      symbolWrap.innerHTML = `
+        <svg viewBox="0 0 210 120" aria-label="نماد گیت ${gateKey}">
+          ${inputLines}
+          ${shape}
+          ${bubble}
+          <line x1="${outX}" y1="60" x2="202" y2="60" stroke="${cY}" stroke-width="4" stroke-linecap="round" />
+          <text x="100" y="64" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">${gateKey}</text>
+        </svg>`;
+    }
+
+    // رسم نماد یک ترانزیستور MOSFET در SVG
+    function drawMosfet(x, y, type, gateLabel, isOn) {
+      const stroke = isOn ? "#22d3ee" : "#475569";
+      const fill = isOn ? "rgba(34, 211, 238, 0.16)" : "#0b1324";
+      const badge = isOn ? "ON" : "OFF";
+      const badgeColor = isOn ? "#4ade80" : "#64748b";
+      const bubble = type === "PMOS"
+        ? `<circle cx="${x - 22}" cy="${y}" r="4.5" fill="#040811" stroke="${stroke}" stroke-width="2" />`
+        : "";
+
+      return `
+        <g>
+          <rect x="${x - 16}" y="${y - 20}" width="32" height="40" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
+          <line x1="${x - 36}" y1="${y}" x2="${x - 26}" y2="${y}" stroke="${stroke}" stroke-width="2" />
+          ${bubble}
+          <text x="${x - 42}" y="${y + 4}" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">${gateLabel}</text>
+          <text x="${x}" y="${y - 3}" text-anchor="middle" fill="#f1f5f9" font-size="9.5" font-weight="700">${type}</text>
+          <text x="${x}" y="${y + 11}" text-anchor="middle" fill="${badgeColor}" font-size="9" font-weight="800">${badge}</text>
+        </g>`;
+    }
+
+    // رسم مدار داخلی CMOS برای هر گیت
+    function renderCmosCircuit(gateKey, a, b, y) {
+      const pA = a === 0;
+      const pB = b === 0;
+      const nA = a === 1;
+      const nB = b === 1;
+
+      let svgBody = "";
+      let explain = "";
+
+      if (gateKey === "NOT") {
+        const outCol = y ? "#22c55e" : "#f43f8e";
+        svgBody = `
+          <line x1="220" y1="28" x2="220" y2="75" stroke="${pA ? "#22c55e" : "#475569"}" stroke-width="3" />
+          <line x1="220" y1="115" x2="220" y2="195" stroke="${nA ? "#f43f8e" : "#475569"}" stroke-width="3" />
+          <line x1="220" y1="235" x2="220" y2="282" stroke="${nA ? "#f43f8e" : "#475569"}" stroke-width="3" />
+          <line x1="220" y1="155" x2="350" y2="155" stroke="${outCol}" stroke-width="3.5" />
+          ${drawMosfet(220, 95, "PMOS", "A=" + a, pA)}
+          ${drawMosfet(220, 215, "NMOS", "A=" + a, nA)}
+          <circle cx="220" cy="155" r="5" fill="${outCol}" />
+          <text x="360" y="159" fill="${outCol}" font-size="13" font-weight="800">Y = ${y}</text>`;
+        explain = a === 0
+          ? "چون ورودی <strong>A = 0</strong> است، ترانزیستور <strong>PMOS</strong> بالا روشن و NMOS پایین خاموش می‌شود؛ بنابراین خروجی به ولتاژ بالا (VDD = 1) وصل می‌شود."
+          : "چون ورودی <strong>A = 1</strong> است، ترانزیستور <strong>NMOS</strong> پایین روشن و PMOS بالا خاموش می‌شود؛ بنابراین خروجی به زمین (GND = 0) تخلیه می‌شود.";
+      } else if (gateKey === "NAND" || gateKey === "AND") {
+        const nandOut = (a & b) ? 0 : 1;
+        const topLeft = pA ? "#22c55e" : "#475569";
+        const topRight = pB ? "#22c55e" : "#475569";
+        const botPath = (nA && nB) ? "#f43f8e" : "#475569";
+        const midCol = nandOut ? "#22c55e" : "#f43f8e";
+
+        svgBody = `
+          <line x1="140" y1="28" x2="140" y2="75" stroke="${topLeft}" stroke-width="3" />
+          <line x1="250" y1="28" x2="250" y2="75" stroke="${topRight}" stroke-width="3" />
+          <line x1="140" y1="115" x2="140" y2="145" stroke="${topLeft}" stroke-width="3" />
+          <line x1="250" y1="115" x2="250" y2="145" stroke="${topRight}" stroke-width="3" />
+          <line x1="140" y1="145" x2="250" y2="145" stroke="${midCol}" stroke-width="3" />
+          <line x1="195" y1="145" x2="195" y2="175" stroke="${botPath}" stroke-width="3" />
+          <line x1="195" y1="215" x2="195" y2="230" stroke="${botPath}" stroke-width="3" />
+          <line x1="195" y1="270" x2="195" y2="282" stroke="${botPath}" stroke-width="3" />
+          ${drawMosfet(140, 95, "PMOS", "A=" + a, pA)}
+          ${drawMosfet(250, 95, "PMOS", "B=" + b, pB)}
+          ${drawMosfet(195, 195, "NMOS", "A=" + a, nA)}
+          ${drawMosfet(195, 250, "NMOS", "B=" + b, nB)}
+          <circle cx="195" cy="145" r="5" fill="${midCol}" />`;
+
+        if (gateKey === "NAND") {
+          svgBody += `
+            <line x1="250" y1="145" x2="355" y2="145" stroke="${midCol}" stroke-width="3.5" />
+            <text x="365" y="149" fill="${midCol}" font-size="13" font-weight="800">Y = ${y}</text>`;
+          explain = (a === 1 && b === 1)
+            ? "هر دو ورودی <strong>1</strong> هستند؛ پس هر دو ترانزیستور <strong>NMOS سری</strong> در پایین روشن شده و خروجی را به زمین (0) وصل می‌کنند."
+            : "حداقل یکی از ورودی‌ها <strong>0</strong> است؛ پس یکی از <strong>PMOSهای موازی</strong> در بالا روشن می‌شود و خروجی را به VDD (1) می‌رساند.";
+        } else {
+          // AND = NAND + NOT
+          const invOutCol = y ? "#22c55e" : "#f43f8e";
+          svgBody += `
+            <line x1="250" y1="145" x2="310" y2="145" stroke="${midCol}" stroke-width="3" />
+            <rect x="310" y="122" width="66" height="46" rx="8" fill="#0b1324" stroke="#22d3ee" stroke-width="2" />
+            <text x="343" y="143" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700">NOT</text>
+            <text x="343" y="158" text-anchor="middle" fill="#94a3b8" font-size="9">(2 Trans.)</text>
+            <line x1="376" y1="145" x2="415" y2="145" stroke="${invOutCol}" stroke-width="3.5" />
+            <text x="422" y="149" fill="${invOutCol}" font-size="13" font-weight="800">Y=${y}</text>`;
+          explain = "گیت <strong>AND</strong> در فناوری CMOS از یک طبقه <strong>NAND</strong> (۴ ترانزیستور) به همراه یک طبقه معکوس‌کننده <strong>NOT</strong> (۲ ترانزیستور) ساخته می‌شود.";
+        }
+      } else if (gateKey === "NOR" || gateKey === "OR") {
+        const norOut = (a | b) ? 0 : 1;
+        const topPath = (pA && pB) ? "#22c55e" : "#475569";
+        const botLeft = nA ? "#f43f8e" : "#475569";
+        const botRight = nB ? "#f43f8e" : "#475569";
+        const midCol = norOut ? "#22c55e" : "#f43f8e";
+
+        svgBody = `
+          <line x1="195" y1="28" x2="195" y2="48" stroke="${topPath}" stroke-width="3" />
+          <line x1="195" y1="88" x2="195" y2="104" stroke="${topPath}" stroke-width="3" />
+          <line x1="195" y1="144" x2="195" y2="168" stroke="${midCol}" stroke-width="3" />
+          <line x1="140" y1="168" x2="250" y2="168" stroke="${midCol}" stroke-width="3" />
+          <line x1="140" y1="168" x2="140" y2="195" stroke="${botLeft}" stroke-width="3" />
+          <line x1="250" y1="168" x2="250" y2="195" stroke="${botRight}" stroke-width="3" />
+          <line x1="140" y1="235" x2="140" y2="282" stroke="${botLeft}" stroke-width="3" />
+          <line x1="250" y1="235" x2="250" y2="282" stroke="${botRight}" stroke-width="3" />
+          ${drawMosfet(195, 68, "PMOS", "A=" + a, pA)}
+          ${drawMosfet(195, 124, "PMOS", "B=" + b, pB)}
+          ${drawMosfet(140, 215, "NMOS", "A=" + a, nA)}
+          ${drawMosfet(250, 215, "NMOS", "B=" + b, nB)}
+          <circle cx="195" cy="168" r="5" fill="${midCol}" />`;
+
+        if (gateKey === "NOR") {
+          svgBody += `
+            <line x1="250" y1="168" x2="355" y2="168" stroke="${midCol}" stroke-width="3.5" />
+            <text x="365" y="172" fill="${midCol}" font-size="13" font-weight="800">Y = ${y}</text>`;
+          explain = (a === 0 && b === 0)
+            ? "هر دو ورودی <strong>0</strong> هستند؛ پس هر دو ترانزیستور <strong>PMOS سری</strong> در بالا روشن شده و خروجی را به VDD (1) وصل می‌کنند."
+            : "حداقل یکی از ورودی‌ها <strong>1</strong> است؛ پس یکی از <strong>NMOSهای موازی</strong> در پایین روشن شده و خروجی را به زمین (0) می‌برد.";
+        } else {
+          const invOutCol = y ? "#22c55e" : "#f43f8e";
+          svgBody += `
+            <line x1="250" y1="168" x2="310" y2="168" stroke="${midCol}" stroke-width="3" />
+            <rect x="310" y="145" width="66" height="46" rx="8" fill="#0b1324" stroke="#22d3ee" stroke-width="2" />
+            <text x="343" y="166" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700">NOT</text>
+            <text x="343" y="181" text-anchor="middle" fill="#94a3b8" font-size="9">(2 Trans.)</text>
+            <line x1="376" y1="168" x2="415" y2="168" stroke="${invOutCol}" stroke-width="3.5" />
+            <text x="422" y="172" fill="${invOutCol}" font-size="13" font-weight="800">Y=${y}</text>`;
+          explain = "گیت <strong>OR</strong> در CMOS از یک طبقه <strong>NOR</strong> (۴ ترانزیستور) به همراه یک طبقه معکوس‌کننده <strong>NOT</strong> (۲ ترانزیستور) ساخته می‌شود.";
+        }
+      } else if (gateKey === "BUFFER") {
+        const mid = a ? 0 : 1;
+        const cMid = wireColor(mid);
+        const cOut = wireColor(y);
+        svgBody = `
+          <line x1="150" y1="28" x2="150" y2="75" stroke="${pA ? "#22c55e" : "#475569"}" stroke-width="3" />
+          <line x1="150" y1="115" x2="150" y2="195" stroke="${nA ? "#f43f8e" : "#475569"}" stroke-width="3" />
+          <line x1="150" y1="235" x2="150" y2="282" stroke="${nA ? "#f43f8e" : "#475569"}" stroke-width="3" />
+          <line x1="150" y1="155" x2="290" y2="155" stroke="${cMid}" stroke-width="3" />
+          ${drawMosfet(150, 95, "PMOS", "A=" + a, pA)}
+          ${drawMosfet(150, 215, "NMOS", "A=" + a, nA)}
+          <line x1="290" y1="28" x2="290" y2="75" stroke="${mid === 0 ? "#22c55e" : "#475569"}" stroke-width="3" />
+          <line x1="290" y1="115" x2="290" y2="195" stroke="${mid === 1 ? "#f43f8e" : "#475569"}" stroke-width="3" />
+          <line x1="290" y1="235" x2="290" y2="282" stroke="${mid === 1 ? "#f43f8e" : "#475569"}" stroke-width="3" />
+          <line x1="290" y1="155" x2="380" y2="155" stroke="${cOut}" stroke-width="3.5" />
+          ${drawMosfet(290, 95, "PMOS", "¬A=" + mid, mid === 0)}
+          ${drawMosfet(290, 215, "NMOS", "¬A=" + mid, mid === 1)}
+          <text x="390" y="159" fill="${cOut}" font-size="13" font-weight="800">Y = ${y}</text>`;
+        explain = "گیت <strong>BUFFER</strong> از دو طبقه <strong>NOT</strong> پشت‌سرهم تشکیل شده است؛ منطق ورودی را تغییر نمی‌دهد اما جریان و توان سیگنال را تقویت می‌کند.";
+      } else {
+        // XOR / XNOR
+        const cA = wireColor(a);
+        const cB = wireColor(b);
+        const cY = wireColor(y);
+        const isXnor = gateKey === "XNOR";
+        svgBody = `
+          <text x="40" y="115" fill="${cA}" font-size="12" font-weight="700">A=${a}</text>
+          <text x="40" y="195" fill="${cB}" font-size="12" font-weight="700">B=${b}</text>
+          <line x1="78" y1="111" x2="135" y2="111" stroke="${cA}" stroke-width="3" />
+          <line x1="78" y1="191" x2="135" y2="191" stroke="${cB}" stroke-width="3" />
+          <rect x="135" y="75" width="180" height="150" rx="12" fill="#0b1324" stroke="#22d3ee" stroke-width="2" />
+          <text x="225" y="102" text-anchor="middle" fill="#22d3ee" font-size="11.5" font-weight="700">CMOS ${gateKey} Network</text>
+          ${drawMosfet(185, 145, "PMOS", "TG1", a !== b)}
+          ${drawMosfet(275, 145, "NMOS", "TG2", a === b)}
+          <text x="225" y="205" text-anchor="middle" fill="#94a3b8" font-size="10">(8-12 Transistors Transmission Gate)</text>
+          <line x1="315" y1="150" x2="385" y2="150" stroke="${cY}" stroke-width="3.5" />
+          <text x="395" y="154" fill="${cY}" font-size="13" font-weight="800">Y = ${y}</text>`;
+        explain = isXnor
+          ? "در گیت <strong>XNOR</strong> از شبکه‌ای از گیت‌های انتقالی (Transmission Gates) استفاده می‌شود تا هر زمان <strong>A و B برابر</strong> باشند خروجی <strong>1</strong> شود."
+          : "در گیت <strong>XOR</strong> از شبکه‌ای از گیت‌های انتقالی (Transmission Gates) استفاده می‌شود تا هر زمان <strong>A و B متفاوت</strong> باشند خروجی <strong>1</strong> شود.";
+      }
+
+      cmosStage.innerHTML = `
+        <svg viewBox="0 0 470 310" aria-label="مدار ترانزیستوری گیت ${gateKey}">
+          <!-- ریل VDD و GND -->
+          <line x1="60" y1="28" x2="410" y2="28" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" />
+          <text x="24" y="32" fill="#4ade80" font-size="12" font-weight="800">VDD (1)</text>
+          <line x1="60" y1="282" x2="410" y2="282" stroke="#f43f8e" stroke-width="3.5" stroke-linecap="round" />
+          <text x="24" y="286" fill="#fb7185" font-size="12" font-weight="800">GND (0)</text>
+          ${svgBody}
+        </svg>`;
+      cmosExplain.innerHTML = explain;
+    }
+
+    // رندر جدول درستی
+    function renderTruthTable(gate, singleInput) {
+      ttHead.innerHTML = singleInput
+        ? `<tr><th>A</th><th>Y</th></tr>`
+        : `<tr><th>A</th><th>B</th><th>Y</th></tr>`;
+
+      ttBody.innerHTML = "";
+      const rows = singleInput ? [[0], [1]] : [[0, 0], [0, 1], [1, 0], [1, 1]];
+
+      rows.forEach((r) => {
+        const y = singleInput ? gate.fn(r[0]) : gate.fn(r[0], r[1]);
+        const isActive = singleInput ? (r[0] === inA) : (r[0] === inA && r[1] === inB);
+        const tr = document.createElement("tr");
+        if (isActive) tr.className = "active-row";
+        tr.innerHTML = singleInput
+          ? `<td>${r[0]}</td><td>${y}</td>`
+          : `<td>${r[0]}</td><td>${r[1]}</td><td>${y}</td>`;
+        ttBody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      const gate = GATES[currentGate];
+      const singleInput = gate.inputs === 1;
+      const outY = singleInput ? gate.fn(inA) : gate.fn(inA, inB);
+
+      gateNameFa.textContent = gate.nameFa;
+      gateFormula.textContent = gate.formula;
+
+      btnA.querySelector("span").textContent = inA;
+      btnA.classList.toggle("high", inA === 1);
+
+      btnB.style.display = singleInput ? "none" : "flex";
+      btnB.querySelector("span").textContent = inB;
+      btnB.classList.toggle("high", inB === 1);
+
+      outputLed.querySelector("span").textContent = outY;
+      outputLed.classList.toggle("high", outY === 1);
+
+      renderGateSymbol(currentGate, inA, inB, outY, singleInput);
+      renderTruthTable(gate, singleInput);
+      renderCmosCircuit(currentGate, inA, inB, outY);
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
