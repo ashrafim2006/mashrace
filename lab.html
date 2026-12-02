@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="آزمایشگاه تعاملی گیت‌های مدار منطقی و مدار ترانزیستوری CMOS در MASHRACE.IR" />
   <title>MASHRACE.IR | آزمایشگاه مدار منطقی</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
     .lab-tabs {
@@ -280,13 +281,13 @@
 
     .bjt-controls { display: grid; gap: 16px; }
     .bjt-input { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .bjt-toggle { min-width: 118px; border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 16px; background: #0b1324; color: var(--text-muted); font: inherit; font-weight: 800; cursor: pointer; }
+    .bjt-toggle { min-width: 118px; border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 16px; background: var(--bg-secondary); color: var(--text-muted); font: inherit; font-weight: 800; cursor: pointer; }
     .bjt-toggle.high { color: #4ade80; border-color: #22c55e; background: rgba(34,197,94,.14); box-shadow: 0 0 18px rgba(34,197,94,.2); }
     .bjt-range { width: 100%; accent-color: var(--neon-cyan); }
     .bjt-circuit { overflow-x: auto; background: #040811; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px; direction: ltr; }
     .bjt-circuit svg { display: block; width: 100%; min-width: 480px; max-width: 720px; margin: auto; }
     .bjt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .bjt-stat { padding: 12px; border: 1px solid var(--card-border); border-radius: 10px; background: rgba(15,23,42,.55); text-align: center; }
+    .bjt-stat { padding: 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--bg-secondary); text-align: center; }
     .bjt-stat strong { display: block; color: var(--neon-cyan); font-size: 1.05rem; direction: ltr; }
     .bjt-stat span { color: var(--text-muted); font-size: .82rem; }
     .bjt-explain { margin-top: 14px; padding: 12px 14px; border-radius: 10px; line-height: 1.8; background: rgba(34,211,238,.06); border: 1px solid rgba(34,211,238,.2); }
@@ -300,13 +301,13 @@
     .ohm-control output { color: var(--neon-cyan); direction: ltr; font-weight: 800; }
     .ohm-range { width: 100%; accent-color: var(--neon-cyan); }
     .ohm-range:disabled { opacity: .4; }
-    .ohm-lock { border: 1px solid var(--card-border); border-radius: 8px; background: rgba(15,23,42,.7); color: var(--text-muted); padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
+    .ohm-lock { border: 1px solid var(--card-border); border-radius: 8px; background: var(--bg-secondary); color: var(--text-muted); padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
     .ohm-lock[aria-pressed="true"] { color: var(--neon-pink); border-color: var(--neon-pink); background: rgba(244,63,142,.1); }
     .ohm-lock-hint { color: var(--text-muted); font-size: .82rem; line-height: 1.8; margin-top: 16px; }
     .ohm-circuit { overflow-x: auto; background: #040811; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px; direction: ltr; }
     .ohm-circuit svg { display: block; width: 100%; min-width: 470px; max-width: 700px; height: auto; margin: auto; }
     .ohm-reading-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .ohm-reading { padding: 12px 8px; border: 1px solid var(--card-border); border-radius: 10px; text-align: center; background: rgba(15,23,42,.55); }
+    .ohm-reading { padding: 12px 8px; border: 1px solid var(--card-border); border-radius: 10px; text-align: center; background: var(--bg-secondary); }
     .ohm-reading strong { display: block; color: var(--neon-cyan); direction: ltr; }
     .ohm-reading span { font-size: .82rem; color: var(--text-muted); }
     .ohm-equation { margin-top: 14px; text-align: center; font-size: 1.1rem; color: var(--neon-pink); direction: ltr; }

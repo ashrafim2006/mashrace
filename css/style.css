@@ -15,6 +15,7 @@
   --text-muted: #94a3b8;
   --bg-glow-1: rgba(34, 211, 238, 0.12);
   --bg-glow-2: rgba(244, 63, 142, 0.12);
+  --btn-primary-text: #06101d;
   --radius: 16px;
   --transition: 0.25s ease;
 }
@@ -32,6 +33,7 @@
   --text-muted: #475569;
   --bg-glow-1: rgba(3, 105, 161, 0.05);
   --bg-glow-2: rgba(190, 24, 93, 0.04);
+  --btn-primary-text: #ffffff;
 }
 
 /* تم کلاسیک (کرم روشن و قهوه‌ای شکلاتی) */
@@ -47,6 +49,7 @@
   --text-muted: #6f4e37;
   --bg-glow-1: rgba(124, 74, 45, 0.06);
   --bg-glow-2: rgba(164, 93, 59, 0.05);
+  --btn-primary-text: #ffffff;
 }
 
 /* تم شب (Dark / Night Theme) */
@@ -247,7 +250,7 @@ a {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--neon-cyan), #0ea5e9);
-  color: #06101d;
+  color: var(--btn-primary-text);
   box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
 }
 
@@ -430,7 +433,8 @@ footer {
     top: 68px;
     right: 0;
     left: 0;
-    background: rgba(7, 11, 20, 0.97);
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--card-border);
     flex-direction: column;
     padding: 16px 20px;
