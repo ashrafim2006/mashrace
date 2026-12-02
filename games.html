@@ -28,11 +28,118 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
 
     #ruffle-container ruffle-player {
       width: 100%;
       height: 100%;
+    }
+
+    #ruffle-container:fullscreen,
+    #ruffle-container.mobile-fullscreen {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      aspect-ratio: auto;
+      background: #03060c;
+    }
+
+    #ruffle-container.mobile-fullscreen {
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+    }
+
+    #ruffle-container:fullscreen ruffle-player,
+    #ruffle-container.mobile-fullscreen ruffle-player {
+      position: absolute;
+      inset: 0;
+    }
+
+    .touch-controls {
+      display: none;
+    }
+
+    .touch-controls[hidden] {
+      display: none !important;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      #ruffle-container:fullscreen .touch-controls,
+      #ruffle-container.mobile-fullscreen .touch-controls {
+        position: absolute;
+        z-index: 5;
+        inset: 0;
+        display: block;
+        direction: ltr;
+        pointer-events: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .touch-controls button {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 18px;
+        color: #fff;
+        background: rgba(15, 23, 42, 0.72);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        font: inherit;
+        font-size: 1.6rem;
+        font-weight: 800;
+        pointer-events: auto;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .touch-controls button:active,
+      .touch-controls button.is-pressed {
+        background: rgba(8, 145, 178, 0.88);
+        transform: scale(0.96);
+      }
+
+      .touch-controls .direction-pad {
+        position: absolute;
+        left: max(18px, env(safe-area-inset-left));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        width: 170px;
+        height: 132px;
+        pointer-events: none;
+      }
+
+      .touch-controls .direction-pad button {
+        width: 54px;
+        height: 54px;
+      }
+
+      .touch-controls [data-key="ArrowLeft"] { left: 0; top: 39px; }
+      .touch-controls [data-key="ArrowRight"] { right: 0; top: 39px; }
+      .touch-controls [data-key="ArrowUp"] { left: 58px; top: 0; }
+      .touch-controls [data-key="ArrowDown"] { left: 58px; bottom: 0; }
+
+      .touch-controls [data-key="Space"] {
+        right: max(24px, env(safe-area-inset-right));
+        bottom: max(28px, env(safe-area-inset-bottom));
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        background: rgba(190, 24, 93, 0.82);
+        font-size: 1rem;
+      }
+
+      .touch-controls .touch-exit {
+        top: max(14px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        font-size: 1rem;
+      }
     }
 
     .player-placeholder {
@@ -278,6 +385,16 @@
               شبیه‌ساز Ruffle به صورت خودکار فایل فلش را بدون نیاز به Adobe Flash اجرا می‌کند.
             </p>
           </div>
+          <div id="touch-controls" class="touch-controls" aria-label="کنترل لمسی بازی آقا پهلوون" hidden>
+            <button class="touch-exit" type="button" aria-label="خروج از تمام‌صفحه" title="خروج از تمام‌صفحه">×</button>
+            <div class="direction-pad" aria-label="کلیدهای جهت‌نما">
+              <button type="button" data-key="ArrowUp" aria-label="بالا">↑</button>
+              <button type="button" data-key="ArrowLeft" aria-label="چپ">←</button>
+              <button type="button" data-key="ArrowDown" aria-label="پایین">↓</button>
+              <button type="button" data-key="ArrowRight" aria-label="راست">→</button>
+            </div>
+            <button type="button" data-key="Space" aria-label="ضربه و حمله">ضربه</button>
+          </div>
         </div>
       </div>
 
@@ -399,15 +516,103 @@
     const toggleLocalCardBtn = document.getElementById("toggle-local-card");
     const localSwfCard = document.getElementById("local-swf-card");
     const swfDropzone = document.getElementById("swf-dropzone");
+    const touchControls = document.getElementById("touch-controls");
+    const touchDeviceQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
 
     let activePlayer = null;
     let activeCard = null;
+    let activeGameData = null;
 
-    fullscreenBtn.addEventListener("click", () => {
-      if (ruffleContainer.requestFullscreen) {
-        ruffleContainer.requestFullscreen();
+    function updateTouchControls() {
+      const isFullscreen = document.fullscreenElement === ruffleContainer
+        || ruffleContainer.classList.contains("mobile-fullscreen");
+      const isPahlavoon = activeGameData && activeGameData.title === "آقا پهلوون";
+      touchControls.hidden = !(touchDeviceQuery.matches && isFullscreen && isPahlavoon);
+    }
+
+    async function exitGameFullscreen() {
+      ruffleContainer.classList.remove("mobile-fullscreen");
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try {
+          await document.exitFullscreen();
+        } catch (error) {
+          console.warn("Could not exit fullscreen:", error);
+        }
       }
+      updateTouchControls();
+    }
+
+    fullscreenBtn.addEventListener("click", async () => {
+      try {
+        if (ruffleContainer.requestFullscreen) {
+          await ruffleContainer.requestFullscreen();
+        } else if (touchDeviceQuery.matches) {
+          ruffleContainer.classList.add("mobile-fullscreen");
+        }
+      } catch (error) {
+        // Some mobile browsers do not support fullscreen for arbitrary elements.
+        if (touchDeviceQuery.matches) {
+          ruffleContainer.classList.add("mobile-fullscreen");
+        } else {
+          console.warn("Could not enter fullscreen:", error);
+        }
+      }
+      updateTouchControls();
     });
+
+    document.addEventListener("fullscreenchange", updateTouchControls);
+    touchDeviceQuery.addEventListener("change", updateTouchControls);
+    touchControls.querySelector(".touch-exit").addEventListener("click", exitGameFullscreen);
+
+    const keyCodes = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Space: 32 };
+    const pressedPointers = new Map();
+
+    function sendGameKey(type, key) {
+      if (!activePlayer) return;
+      const event = new KeyboardEvent(type, {
+        key: key === "Space" ? " " : key,
+        code: key,
+        keyCode: keyCodes[key],
+        which: keyCodes[key],
+        bubbles: true,
+        cancelable: true
+      });
+      activePlayer.dispatchEvent(event);
+    }
+
+    function releaseAllTouchKeys() {
+      for (const key of pressedPointers.values()) sendGameKey("keyup", key);
+      pressedPointers.clear();
+      touchControls.querySelectorAll("[data-key].is-pressed").forEach((button) => {
+        button.classList.remove("is-pressed");
+      });
+    }
+
+    touchControls.querySelectorAll("[data-key]").forEach((button) => {
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        const key = button.dataset.key;
+        pressedPointers.set(event.pointerId, key);
+        button.classList.add("is-pressed");
+        if (activePlayer && activePlayer.focus) activePlayer.focus();
+        sendGameKey("keydown", key);
+        try { button.setPointerCapture(event.pointerId); } catch (_) {}
+      });
+
+      const releasePointer = (event) => {
+        const key = pressedPointers.get(event.pointerId);
+        if (!key) return;
+        sendGameKey("keyup", key);
+        pressedPointers.delete(event.pointerId);
+        if (![...pressedPointers.values()].includes(key)) button.classList.remove("is-pressed");
+      };
+
+      button.addEventListener("pointerup", releasePointer);
+      button.addEventListener("pointercancel", releasePointer);
+      button.addEventListener("lostpointercapture", releasePointer);
+    });
+
+    window.addEventListener("blur", releaseAllTouchKeys);
 
     function showGameDetails(game) {
       if (!game) {
@@ -442,13 +647,17 @@
       }
 
       const ruffle = window.RufflePlayer.newest();
+      releaseAllTouchKeys();
+      activeGameData = gameData;
       ruffleContainer.innerHTML = "";
+      ruffleContainer.appendChild(touchControls);
       activePlayer = ruffle.createPlayer();
       ruffleContainer.appendChild(activePlayer);
 
       nowPlaying.textContent = `در حال اجرا: ${label}`;
       fullscreenBtn.style.display = "inline-flex";
       showGameDetails(gameData);
+      updateTouchControls();
 
       const loadPromise = isBinary
         ? activePlayer.load({ data: urlOrBuffer })
