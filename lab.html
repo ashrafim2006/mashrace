@@ -110,8 +110,8 @@
 
     /* باکس تعاملی ورودی و خروجی گیت */
     .gate-sim-box {
-      background: #040811;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 20px 14px;
       display: flex;
@@ -133,8 +133,8 @@
       width: 58px;
       height: 58px;
       border-radius: 12px;
-      border: 2px solid rgba(148, 163, 184, 0.35);
-      background: #0b1324;
+      border: 2px solid var(--card-border);
+      background: var(--bg-main);
       color: var(--text-muted);
       font-family: inherit;
       font-size: 1.2rem;
@@ -165,8 +165,8 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      border: 2px solid rgba(148, 163, 184, 0.35);
-      background: #0b1324;
+      border: 2px solid var(--card-border);
+      background: var(--bg-main);
       color: var(--text-muted);
       font-size: 1.35rem;
       font-weight: 800;
@@ -235,8 +235,8 @@
 
     /* مدار داخلی ترانزیستوری */
     .cmos-stage {
-      background: #040811;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 12px;
       display: flex;
@@ -284,7 +284,7 @@
     .bjt-toggle { min-width: 118px; border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 16px; background: var(--bg-secondary); color: var(--text-muted); font: inherit; font-weight: 800; cursor: pointer; }
     .bjt-toggle.high { color: #4ade80; border-color: #22c55e; background: rgba(34,197,94,.14); box-shadow: 0 0 18px rgba(34,197,94,.2); }
     .bjt-range { width: 100%; accent-color: var(--neon-cyan); }
-    .bjt-circuit { overflow-x: auto; background: #040811; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px; direction: ltr; }
+    .bjt-circuit { overflow-x: auto; background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; direction: ltr; }
     .bjt-circuit svg { display: block; width: 100%; min-width: 480px; max-width: 720px; margin: auto; }
     .bjt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
     .bjt-stat { padding: 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--bg-secondary); text-align: center; }
@@ -304,7 +304,7 @@
     .ohm-lock { border: 1px solid var(--card-border); border-radius: 8px; background: var(--bg-secondary); color: var(--text-muted); padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
     .ohm-lock[aria-pressed="true"] { color: var(--neon-pink); border-color: var(--neon-pink); background: rgba(244,63,142,.1); }
     .ohm-lock-hint { color: var(--text-muted); font-size: .82rem; line-height: 1.8; margin-top: 16px; }
-    .ohm-circuit { overflow-x: auto; background: #040811; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px; direction: ltr; }
+    .ohm-circuit { overflow-x: auto; background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; direction: ltr; }
     .ohm-circuit svg { display: block; width: 100%; min-width: 470px; max-width: 700px; height: auto; margin: auto; }
     .ohm-reading-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .ohm-reading { padding: 12px 8px; border: 1px solid var(--card-border); border-radius: 10px; text-align: center; background: var(--bg-secondary); }
@@ -663,24 +663,24 @@
       let outX = 148;
 
       if (gateKey === "BUFFER" || gateKey === "NOT") {
-        shape = `<polygon points="60,25 60,95 135,60" fill="#0f172a" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" />`;
+        shape = `<polygon points="60,25 60,95 135,60" fill="var(--bg-main)" stroke="var(--neon-cyan)" stroke-width="3" stroke-linejoin="round" />`;
         outX = gateKey === "NOT" ? 149 : 135;
       } else if (gateKey === "AND" || gateKey === "NAND") {
-        shape = `<path d="M 60 24 L 100 24 A 36 36 0 0 1 100 96 L 60 96 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />`;
+        shape = `<path d="M 60 24 L 100 24 A 36 36 0 0 1 100 96 L 60 96 Z" fill="var(--bg-main)" stroke="var(--neon-cyan)" stroke-width="3" />`;
         outX = gateKey === "NAND" ? 150 : 136;
       } else if (gateKey === "OR" || gateKey === "NOR") {
-        shape = `<path d="M 54 24 Q 74 60 54 96 L 92 96 Q 126 96 140 60 Q 126 24 92 24 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />`;
+        shape = `<path d="M 54 24 Q 74 60 54 96 L 92 96 Q 126 96 140 60 Q 126 24 92 24 Z" fill="var(--bg-main)" stroke="var(--neon-cyan)" stroke-width="3" />`;
         outX = gateKey === "NOR" ? 154 : 140;
       } else {
         // XOR / XNOR
         shape = `
-          <path d="M 44 24 Q 64 60 44 96" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
-          <path d="M 56 24 Q 76 60 56 96 L 94 96 Q 128 96 142 60 Q 128 24 94 24 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />`;
+          <path d="M 44 24 Q 64 60 44 96" fill="none" stroke="var(--neon-cyan)" stroke-width="3" stroke-linecap="round" />
+          <path d="M 56 24 Q 76 60 56 96 L 94 96 Q 128 96 142 60 Q 128 24 94 24 Z" fill="var(--bg-main)" stroke="var(--neon-cyan)" stroke-width="3" />`;
         outX = gateKey === "XNOR" ? 156 : 142;
       }
 
       const bubble = ["NOT", "NAND", "NOR", "XNOR"].includes(gateKey)
-        ? `<circle cx="${outX - 7}" cy="60" r="7" fill="#040811" stroke="#f43f8e" stroke-width="3" />`
+        ? `<circle cx="${outX - 7}" cy="60" r="7" fill="var(--bg-secondary)" stroke="var(--neon-pink)" stroke-width="3" />`
         : "";
 
       symbolWrap.innerHTML = `
@@ -689,18 +689,18 @@
           ${shape}
           ${bubble}
           <line x1="${outX}" y1="60" x2="202" y2="60" stroke="${cY}" stroke-width="4" stroke-linecap="round" />
-          <text x="100" y="64" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">${gateKey}</text>
+          <text x="100" y="64" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="700">${gateKey}</text>
         </svg>`;
     }
 
     // رسم نماد یک ترانزیستور MOSFET در SVG
     function drawMosfet(x, y, type, gateLabel, isOn) {
-      const stroke = isOn ? "#22d3ee" : "#475569";
-      const fill = isOn ? "rgba(34, 211, 238, 0.16)" : "#0b1324";
+      const stroke = isOn ? "var(--neon-cyan)" : "#64748b";
+      const fill = isOn ? "rgba(34, 211, 238, 0.16)" : "var(--bg-main)";
       const badge = isOn ? "ON" : "OFF";
-      const badgeColor = isOn ? "#4ade80" : "#64748b";
+      const badgeColor = isOn ? "#16a34a" : "var(--text-muted)";
       const bubble = type === "PMOS"
-        ? `<circle cx="${x - 22}" cy="${y}" r="4.5" fill="#040811" stroke="${stroke}" stroke-width="2" />`
+        ? `<circle cx="${x - 22}" cy="${y}" r="4.5" fill="var(--bg-secondary)" stroke="${stroke}" stroke-width="2" />`
         : "";
 
       return `
@@ -708,8 +708,8 @@
           <rect x="${x - 16}" y="${y - 20}" width="32" height="40" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
           <line x1="${x - 36}" y1="${y}" x2="${x - 26}" y2="${y}" stroke="${stroke}" stroke-width="2" />
           ${bubble}
-          <text x="${x - 42}" y="${y + 4}" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">${gateLabel}</text>
-          <text x="${x}" y="${y - 3}" text-anchor="middle" fill="#f1f5f9" font-size="9.5" font-weight="700">${type}</text>
+          <text x="${x - 42}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-weight="700">${gateLabel}</text>
+          <text x="${x}" y="${y - 3}" text-anchor="middle" fill="var(--text-main)" font-size="9.5" font-weight="700">${type}</text>
           <text x="${x}" y="${y + 11}" text-anchor="middle" fill="${badgeColor}" font-size="9" font-weight="800">${badge}</text>
         </g>`;
     }
@@ -772,8 +772,8 @@
           const invOutCol = y ? "#22c55e" : "#f43f8e";
           svgBody += `
             <line x1="250" y1="145" x2="310" y2="145" stroke="${midCol}" stroke-width="3" />
-            <rect x="310" y="122" width="66" height="46" rx="8" fill="#0b1324" stroke="#22d3ee" stroke-width="2" />
-            <text x="343" y="143" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700">NOT</text>
+            <rect x="310" y="122" width="66" height="46" rx="8" fill="var(--bg-main)" stroke="#22d3ee" stroke-width="2" />
+            <text x="343" y="143" text-anchor="middle" fill="var(--text-main)" font-size="10.5" font-weight="700">NOT</text>
             <text x="343" y="158" text-anchor="middle" fill="#94a3b8" font-size="9">(2 Trans.)</text>
             <line x1="376" y1="145" x2="415" y2="145" stroke="${invOutCol}" stroke-width="3.5" />
             <text x="422" y="149" fill="${invOutCol}" font-size="13" font-weight="800">Y=${y}</text>`;
@@ -812,8 +812,8 @@
           const invOutCol = y ? "#22c55e" : "#f43f8e";
           svgBody += `
             <line x1="250" y1="168" x2="310" y2="168" stroke="${midCol}" stroke-width="3" />
-            <rect x="310" y="145" width="66" height="46" rx="8" fill="#0b1324" stroke="#22d3ee" stroke-width="2" />
-            <text x="343" y="166" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700">NOT</text>
+            <rect x="310" y="145" width="66" height="46" rx="8" fill="var(--bg-main)" stroke="#22d3ee" stroke-width="2" />
+            <text x="343" y="166" text-anchor="middle" fill="var(--text-main)" font-size="10.5" font-weight="700">NOT</text>
             <text x="343" y="181" text-anchor="middle" fill="#94a3b8" font-size="9">(2 Trans.)</text>
             <line x1="376" y1="168" x2="415" y2="168" stroke="${invOutCol}" stroke-width="3.5" />
             <text x="422" y="172" fill="${invOutCol}" font-size="13" font-weight="800">Y=${y}</text>`;
@@ -849,7 +849,7 @@
           <text x="40" y="195" fill="${cB}" font-size="12" font-weight="700">B=${b}</text>
           <line x1="78" y1="111" x2="135" y2="111" stroke="${cA}" stroke-width="3" />
           <line x1="78" y1="191" x2="135" y2="191" stroke="${cB}" stroke-width="3" />
-          <rect x="135" y="75" width="180" height="150" rx="12" fill="#0b1324" stroke="#22d3ee" stroke-width="2" />
+          <rect x="135" y="75" width="180" height="150" rx="12" fill="var(--bg-main)" stroke="#22d3ee" stroke-width="2" />
           <text x="225" y="102" text-anchor="middle" fill="#22d3ee" font-size="11.5" font-weight="700">CMOS ${gateKey} Network</text>
           ${drawMosfet(185, 145, "PMOS", "TG1", a !== b)}
           ${drawMosfet(275, 145, "NMOS", "TG2", a === b)}
@@ -964,19 +964,19 @@
             <path d="M70 200 H128 M182 200 H250" stroke="${baseColor}" stroke-width="5"/>
             <path d="M250 200 H275" stroke="${baseColor}" stroke-width="5"/>
             <path d="M325 215 V300" stroke="${currentColor}" stroke-width="5"/>
-            <path d="M275 170 L325 190 V210 L275 230 Z" fill="#0b1324" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M275 170 L325 190 V210 L275 230 Z" fill="var(--bg-main)" stroke="#22d3ee" stroke-width="3"/>
             <path d="M325 185 H350 M325 215 V300 M275 200 H250" stroke="#22d3ee" stroke-width="3"/>
             <path d="M128 200 l7 -10 l10 20 l10 -20 l10 20 l10 -20 l7 10" stroke="#facc15" stroke-width="3"/>
             <path d="M480 75 l-10 7 l20 10 l-20 10 l20 10 l-20 10 l10 7" stroke="#facc15" stroke-width="3"/>
           </g>
           <g font-family="sans-serif" font-size="16" font-weight="700">
             <text x="286" y="34" fill="#4ade80">+5V</text><text x="495" y="104" fill="#94a3b8">RC 330Ω</text>
-            <text x="495" y="186" fill="#f1f5f9">LED</text>
-            <text x="170" y="185" fill="#f1f5f9">Vin</text><text x="122" y="238" fill="#94a3b8">RB ${(rb / 1000).toFixed(rb % 1000 ? 1 : 0)}kΩ</text>
-            <text x="365" y="205" fill="#f1f5f9">NPN</text><text x="333" y="182" fill="#94a3b8">C</text><text x="333" y="237" fill="#94a3b8">E</text>
+            <text x="495" y="186" fill="var(--text-main)">LED</text>
+            <text x="170" y="185" fill="var(--text-main)">Vin</text><text x="122" y="238" fill="#94a3b8">RB ${(rb / 1000).toFixed(rb % 1000 ? 1 : 0)}kΩ</text>
+            <text x="365" y="205" fill="var(--text-main)">NPN</text><text x="333" y="182" fill="#94a3b8">C</text><text x="333" y="237" fill="#94a3b8">E</text>
             <text x="311" y="326" fill="#94a3b8">GND</text>
           </g>
-          <circle cx="480" cy="183" r="18" fill="${on ? "rgba(74,222,128,.35)" : "#0b1324"}" stroke="${on ? "#4ade80" : "#64748b"}" stroke-width="4"/>
+          <circle cx="480" cy="183" r="18" fill="${on ? "rgba(74,222,128,.35)" : "var(--bg-main)"}" stroke="${on ? "#4ade80" : "#64748b"}" stroke-width="4"/>
           <circle cx="480" cy="183" r="7" fill="${on ? "#86efac" : "#334155"}"/>
           <path d="M501 173 l13 -10 M505 188 l14 -2" stroke="${on ? "#4ade80" : "#475569"}" stroke-width="3"/>
           <line x1="325" y1="300" x2="325" y2="315" stroke="#f43f8e" stroke-width="4"/><line x1="309" y1="315" x2="341" y2="315" stroke="#f43f8e" stroke-width="4"/><line x1="314" y1="323" x2="336" y2="323" stroke="#f43f8e" stroke-width="3"/><line x1="320" y1="331" x2="330" y2="331" stroke="#f43f8e" stroke-width="2"/>
@@ -1060,14 +1060,14 @@
             <path d="${resistorPath}" stroke="#facc15" stroke-width="4"/>
             <path d="M220 75 V150 L270 180 M380 75 V150 L330 180 M90 190 V255" stroke="#22d3ee" stroke-width="3"/>
             <path d="M90 130 H76 M90 190 H104" stroke="#f43f8e" stroke-width="4"/>
-            <circle cx="300" cy="180" r="30" fill="#0b1324" stroke="#22d3ee" stroke-width="4"/>
-            <circle cx="300" cy="255" r="30" fill="#0b1324" stroke="#22d3ee" stroke-width="4"/>
+            <circle cx="300" cy="180" r="30" fill="var(--bg-main)" stroke="#22d3ee" stroke-width="4"/>
+            <circle cx="300" cy="255" r="30" fill="var(--bg-main)" stroke="#22d3ee" stroke-width="4"/>
           </g>
           <g font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">
-            <text x="300" y="48" fill="#f1f5f9">R = ${resistanceText}</text>
+            <text x="300" y="48" fill="var(--text-main)">R = ${resistanceText}</text>
             <text x="300" y="187" fill="#22d3ee">V</text>
             <text x="300" y="262" fill="#22d3ee">A</text>
-            <text x="45" y="165" fill="#f1f5f9">${voltage.toFixed(1)} V</text>
+            <text x="45" y="165" fill="var(--text-main)">${voltage.toFixed(1)} V</text>
             <text x="540" y="170" fill="#94a3b8">مدار سری</text>
           </g>
           <text x="90" y="115" fill="#f43f8e" font-family="sans-serif" font-size="15">+</text>
