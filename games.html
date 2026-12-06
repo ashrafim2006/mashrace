@@ -298,6 +298,45 @@
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
+    .game-launch {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .game-mod-option {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid rgba(244, 63, 142, 0.4);
+      border-radius: 10px;
+      background: rgba(244, 63, 142, 0.08);
+      color: var(--neon-pink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .game-mod-option:hover {
+      background: rgba(244, 63, 142, 0.16);
+      border-color: var(--neon-pink);
+    }
+
+    .game-mod-status {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+
     .game-card:hover {
       transform: translateY(-4px);
       border-color: var(--neon-cyan);
@@ -467,6 +506,8 @@
       {
         title: "نبرد اطلس",
         file: "games/raft-wars-classic.swf",
+        modFile: "games/rw5-mod.swf",
+        modTitle: "نبرد اطلس (نسخه مود شده)",
         cover: "assets/games/raft-wars.jpg",
         controls: [
           { key: "Mouse", action: "هدف‌گیری و تعیین قدرت پرتاب" },
@@ -477,6 +518,8 @@
       {
         title: "آقا پهلوون",
         file: "games/asgard.swf",
+        modFile: "games/asgard-mod2.swf",
+        modTitle: "آقا پهلوون (نسخه مود شده)",
         cover: "assets/games/aagha-pahlavoon.png",
         controls: [
           { key: "Arrow Keys", action: "حرکت و پرش" },
@@ -497,6 +540,8 @@
       {
         title: "اسکندر",
         file: "games/97.swf",
+        modFile: "games/rw6-mod.swf",
+        modTitle: "اسکندر (نسخه مود شده)",
         cover: "assets/games/alexander.png",
         controls: [
           { key: "", action: "بازی با ماوس مدیریت می‌شود" }
@@ -722,9 +767,13 @@
 
     // ساخت کارت‌های مینیمال و مربعی بازی در صفحه
     FLASH_GAMES.forEach((game) => {
-      const card = document.createElement("button");
-      card.type = "button";
+      const card = document.createElement("article");
       card.className = "game-card";
+
+      const launchButton = document.createElement("button");
+      launchButton.type = "button";
+      launchButton.className = "game-launch";
+      launchButton.setAttribute("aria-label", `اجرای ${game.title}`);
 
       const thumb = document.createElement("div");
       thumb.className = "game-thumb";
@@ -748,7 +797,7 @@
       title.className = "game-title";
       title.textContent = game.title;
 
-      card.addEventListener("click", () => {
+      launchButton.addEventListener("click", () => {
         if (activeCard) {
           activeCard.classList.remove("active");
         }
@@ -759,7 +808,34 @@
         ruffleContainer.scrollIntoView({ behavior: "smooth", block: "center" });
       });
 
-      card.append(thumb, title);
+      launchButton.append(thumb, title);
+
+      const modOption = document.createElement("button");
+      modOption.type = "button";
+      modOption.className = "game-mod-option";
+      modOption.textContent = "نسخه مود شده این بازی";
+      modOption.setAttribute("aria-label", `نسخه مود شده ${game.title}`);
+
+      const modStatus = document.createElement("div");
+      modStatus.className = "game-mod-status";
+      modStatus.setAttribute("role", "status");
+      modStatus.hidden = true;
+
+      modOption.addEventListener("click", () => {
+        if (!game.modFile) {
+          modStatus.textContent = "نسخه مود شدهٔ این بازی هنوز اضافه نشده است.";
+          modStatus.hidden = false;
+          return;
+        }
+
+        if (activeCard) activeCard.classList.remove("active");
+        card.classList.add("active");
+        activeCard = card;
+        mountRuffleAndPlay(game.modFile, game.modTitle || `${game.title} (نسخه مود شده)`, false, game);
+        ruffleContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      card.append(launchButton, modOption, modStatus);
       gamesGrid.appendChild(card);
     });
   </script>
