@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="فهرست پروژه‌های محمد اشرفی و جزئیات هر پروژه در MASHRACE.IR" />
+  <title>MASHRACE.IR | پروژه‌ها</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">MASHRACE<span>.IR</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">پروژه‌ها</a></li>
+        <li><a href="blog.html">مقالات</a></li>
+        <li><a href="games.html">بازی‌ها</a></li>
+        <li><a href="lab.html">آزمایشگاه</a></li>
+        <li><a href="index.html#contact">ارتباط با من</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects-list" class="section projects-page">
+      <div class="container">
+        <div class="section-header projects-heading">
+          <span class="badge" style="margin-bottom: 12px;">نمونه‌کارها</span>
+          <h1>پروژه‌ها و <span>جزئیات آن‌ها</span></h1>
+          <p>پروژه‌ها را مرور کنید و برای دیدن توضیحات، ویژگی‌ها، فناوری‌ها و پیوندهای هرکدام وارد صفحه جزئیات شوید.</p>
+        </div>
+        <div id="projects-grid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <section id="project-detail" class="project-detail container" hidden aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container" style="direction: ltr;">
+      &copy; 2026 MASHRACE.IR &mdash; Projects
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

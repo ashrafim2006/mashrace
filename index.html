@@ -16,7 +16,7 @@
       <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
       <ul id="nav-links" class="nav-links">
         <li><a href="index.html" class="active">خانه</a></li>
-        <li><a href="#projects">پروژه‌ها</a></li>
+        <li><a href="projects.html">پروژه‌ها</a></li>
         <li><a href="blog.html">مقالات</a></li>
         <li><a href="games.html">بازی‌ها</a></li>
         <li><a href="lab.html">آزمایشگاه</a></li>
@@ -36,7 +36,7 @@
           یادداشت‌ها و مقالات فنی، و البته یک کلکسیون از بازی‌های نوستالژیک فلش است.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها</a>
+          <a href="projects.html" class="btn btn-primary">مشاهده پروژه‌ها</a>
           <a href="games.html" class="btn btn-outline">بازی‌های نوستالژیک فلش</a>
         </div>
       </div>
@@ -86,46 +86,12 @@
       <div class="container">
         <div class="section-header">
           <h2>پروژه‌ها و <span>نمونه‌کارها</span></h2>
-          <p>مجموعه‌ای از پروژه‌هایی که ساخته‌ام. برای اضافه کردن پروژه جدید کافیست یک کارت مشابه اینجا بگذارید.</p>
+          <p>چند نمونه از پروژه‌هایی که ساخته‌ام؛ برای دیدن جزئیات و نمونه‌های بیشتر به صفحه پروژه‌ها بروید.</p>
         </div>
 
-        <div class="grid grid-3">
-          <article class="card">
-            <h3>وب‌سایت شخصی MASHRACE.IR</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">
-              اولین پروژه وب من با ساختار چندصفحه‌ای، طراحی واکنش‌گرا، بخش مقالات و شبیه‌ساز بازی‌های فلش.
-            </p>
-            <div class="tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JS</span>
-              <span class="tag">GitHub Pages</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <h3>اجراکننده بازی‌های فلش (SWF)</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">
-              صفحه‌ای برای زنده کردن بازی‌های قدیمی با فرمت <code>.swf</code> به کمک موتور WebAssembly به نام Ruffle.
-            </p>
-            <div class="tags">
-              <span class="tag">Ruffle</span>
-              <span class="tag">WebAssembly</span>
-              <span class="tag">SWF</span>
-            </div>
-          </article>
-
-          <a class="card" href="https://ashrafim2006.github.io/histoircal-timeline/?view=manage-events" target="_blank" rel="noopener noreferrer">
-            <h3>مدیریت رویدادها | خط زمان</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">
-              ابزار وب برای ثبت، مدیریت و نمایش رویدادهای تاریخی روی خط زمان تعاملی.
-            </p>
-            <div class="tags">
-              <span class="tag">Timeline</span>
-              <span class="tag">Web App</span>
-              <span class="tag">GitHub Pages</span>
-            </div>
-          </a>
+        <div id="featured-projects" class="grid grid-3"></div>
+        <div class="projects-more">
+          <a href="projects.html" class="btn btn-outline">همه پروژه‌ها و جزئیات</a>
         </div>
       </div>
     </section>
@@ -187,5 +153,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/projects.js"></script>
 </body>
 </html>
