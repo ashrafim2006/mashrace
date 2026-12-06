@@ -158,6 +158,13 @@
       gap: 14px;
     }
 
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .file-upload-label {
       cursor: pointer;
     }
@@ -312,31 +319,6 @@
       gap: 12px;
     }
 
-    .game-mod-option {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid rgba(244, 63, 142, 0.4);
-      border-radius: 10px;
-      background: rgba(244, 63, 142, 0.08);
-      color: var(--neon-pink);
-      font: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background var(--transition), border-color var(--transition);
-    }
-
-    .game-mod-option:hover {
-      background: rgba(244, 63, 142, 0.16);
-      border-color: var(--neon-pink);
-    }
-
-    .game-mod-status {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      line-height: 1.6;
-    }
-
     .game-card:hover {
       transform: translateY(-4px);
       border-color: var(--neon-cyan);
@@ -410,9 +392,14 @@
         <div id="now-playing" style="color: var(--neon-cyan); font-weight: 600;">
           هیچ بازی‌ای در حال اجرا نیست
         </div>
-        <button id="fullscreen-btn" class="btn btn-primary" type="button" style="display: none;">
-          تمام‌صفحه
-        </button>
+        <div class="toolbar-actions">
+          <button id="mod-version-btn" class="btn btn-outline" type="button" style="display: none;">
+            نسخه مود شده
+          </button>
+          <button id="fullscreen-btn" class="btn btn-primary" type="button" style="display: none;">
+            تمام‌صفحه
+          </button>
+        </div>
       </div>
 
       <!-- صفحه نمایش شبیه‌ساز فلش -->
@@ -555,6 +542,7 @@
     const fileInput = document.getElementById("swf-file-input");
     const gamesGrid = document.getElementById("games-grid");
     const fullscreenBtn = document.getElementById("fullscreen-btn");
+    const modVersionBtn = document.getElementById("mod-version-btn");
     const gameDetails = document.getElementById("game-details");
     const gameControls = document.getElementById("game-controls");
     const gameStory = document.getElementById("game-story");
@@ -567,6 +555,7 @@
     let activePlayer = null;
     let activeCard = null;
     let activeGameData = null;
+    let activeModVersion = false;
 
     function updateTouchControls() {
       const isFullscreen = document.fullscreenElement === ruffleContainer
@@ -603,6 +592,16 @@
         }
       }
       updateTouchControls();
+    });
+
+    modVersionBtn.addEventListener("click", () => {
+      if (!activeGameData || !activeGameData.modFile) return;
+      const useModVersion = !activeModVersion;
+      const file = useModVersion ? activeGameData.modFile : activeGameData.file;
+      const label = useModVersion
+        ? activeGameData.modTitle || `${activeGameData.title} (نسخه مود شده)`
+        : activeGameData.title;
+      mountRuffleAndPlay(file, label, false, activeGameData, useModVersion);
     });
 
     document.addEventListener("fullscreenchange", updateTouchControls);
@@ -685,7 +684,7 @@
       gameDetails.classList.add("visible");
     }
 
-    function mountRuffleAndPlay(urlOrBuffer, label, isBinary = false, gameData = null) {
+    function mountRuffleAndPlay(urlOrBuffer, label, isBinary = false, gameData = null, isModVersion = false) {
       if (!window.RufflePlayer) {
         nowPlaying.textContent = "خطا: شبیه‌ساز Ruffle هنوز بارگذاری نشده است (اتصال اینترنت را بررسی کنید).";
         return;
@@ -694,6 +693,7 @@
       const ruffle = window.RufflePlayer.newest();
       releaseAllTouchKeys();
       activeGameData = gameData;
+      activeModVersion = isModVersion;
       ruffleContainer.innerHTML = "";
       ruffleContainer.appendChild(touchControls);
       activePlayer = ruffle.createPlayer();
@@ -701,6 +701,8 @@
 
       nowPlaying.textContent = `در حال اجرا: ${label}`;
       fullscreenBtn.style.display = "inline-flex";
+      modVersionBtn.style.display = gameData && gameData.modFile ? "inline-flex" : "none";
+      modVersionBtn.textContent = isModVersion ? "نسخهٔ اصلی" : "نسخهٔ مود";
       showGameDetails(gameData);
       updateTouchControls();
 
@@ -810,32 +812,7 @@
 
       launchButton.append(thumb, title);
 
-      const modOption = document.createElement("button");
-      modOption.type = "button";
-      modOption.className = "game-mod-option";
-      modOption.textContent = "نسخه مود شده این بازی";
-      modOption.setAttribute("aria-label", `نسخه مود شده ${game.title}`);
-
-      const modStatus = document.createElement("div");
-      modStatus.className = "game-mod-status";
-      modStatus.setAttribute("role", "status");
-      modStatus.hidden = true;
-
-      modOption.addEventListener("click", () => {
-        if (!game.modFile) {
-          modStatus.textContent = "نسخه مود شدهٔ این بازی هنوز اضافه نشده است.";
-          modStatus.hidden = false;
-          return;
-        }
-
-        if (activeCard) activeCard.classList.remove("active");
-        card.classList.add("active");
-        activeCard = card;
-        mountRuffleAndPlay(game.modFile, game.modTitle || `${game.title} (نسخه مود شده)`, false, game);
-        ruffleContainer.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-
-      card.append(launchButton, modOption, modStatus);
+      card.append(launchButton);
       gamesGrid.appendChild(card);
     });
   </script>
