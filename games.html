@@ -537,6 +537,48 @@
       }
     ];
 
+    // کارت‌های بازی‌های تازه؛ عنوان‌ها فعلاً از نام فایل ساخته شده‌اند و بعداً قابل جایگزینی‌اند.
+    const NEW_FLASH_GAMES = [
+      "crush-the-castle-2-2010.swf",
+      "hexxagon-2003.swf",
+      "monkey-kick-off-2006.swf",
+      "murder-2014.swf",
+      "bow-man-2004.swf",
+      "tom-and-jerry-refriger-raiders-2007.swf",
+      "mcdonalds-video-game-2006.swf",
+      "fragger-2009.swf",
+      "32c4c365-2194-418c-8f67-5939e29b5013.swf",
+      "ben-10-savage-pursuit-2007.swf",
+      "ben-10-savage-pursuit-2007 (1).swf",
+      "dino-run-2008.swf",
+      "sock-and-awe-2008.swf",
+      "papas-wingeria-2012.swf",
+      "papas-pancakeria-2012.swf",
+      "papas-donuteria-2014.swf",
+      "tasty-planet-2011.swf",
+      "cactus-mccoy-2011.swf",
+      "papas-burgeria-2010.swf",
+      "snail-bob-2010.swf",
+      "papa-louie-when-pizza-attack-2006.swf",
+      "gold-miner-2003.swf",
+      "bloxorz-2007.swf",
+      "burger-tycoon-2008.swf",
+      "crush-the-castle-2009.swf",
+      "stick-war-2009.swf",
+      "samurai-jack-2003.swf",
+      "tid_1.swf",
+      "tid_2.swf",
+      "Stunt-Dive_1437997936.swf",
+      "PresidentialPaintball.swf",
+      "avalanche-1745573613.swf",
+      "3-foot-ninja-2-1707754367.swf"
+    ].map((fileName) => ({
+      title: fileName.replace(/\.swf$/i, "").replace(/[-_]+/g, " "),
+      file: `games/${fileName}`,
+      controls: [{ key: "", action: "اطلاعات کنترل این بازی بعداً اضافه می‌شود" }],
+      story: "نام نهایی و توضیحات این بازی بعداً اضافه می‌شود."
+    }));
+
     const ruffleContainer = document.getElementById("ruffle-container");
     const nowPlaying = document.getElementById("now-playing");
     const fileInput = document.getElementById("swf-file-input");
@@ -768,7 +810,7 @@
     });
 
     // ساخت کارت‌های مینیمال و مربعی بازی در صفحه
-    FLASH_GAMES.forEach((game) => {
+    [...FLASH_GAMES, ...NEW_FLASH_GAMES].forEach((game) => {
       const card = document.createElement("article");
       card.className = "game-card";
 
