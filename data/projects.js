@@ -1,55 +1,61 @@
-window.PROJECTS = [
-  {
-    id: "mashrace-website",
-    title: "وب‌سایت شخصی MASHRACE.IR",
-    category: "وب‌سایت شخصی",
-    summary: "خانه دیجیتال من برای معرفی پروژه‌ها، انتشار یادداشت‌ها و نگهداری آرشیو بازی‌های فلش.",
-    description: "این وب‌سایت شخصی را به‌عنوان فضایی چندصفحه‌ای برای نمایش کارها و علایقم ساخته‌ام. سایت شامل صفحه اصلی، مقالات، بازی‌ها و آزمایشگاه تعاملی است.",
-    features: [
-      "صفحه‌های جداگانه برای معرفی، مقالات، بازی‌ها و آزمایشگاه",
-      "طراحی واکنش‌گرا و پشتیبانی از چند تم رنگی",
-      "صفحه اختصاصی برای مرور پروژه‌ها و جزئیات هرکدام"
-    ],
-    technologies: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-    links: [
-      { label: "صفحه اصلی سایت", href: "index.html" },
-      { label: "مخزن GitHub", href: "https://github.com/ashrafim2006/mashrace", external: true }
-    ]
-  },
-  {
-    id: "flash-archive",
-    title: "آرشیو و اجراکننده بازی‌های فلش",
-    category: "آرشیو بازی",
-    summary: "مجموعه‌ای از بازی‌های SWF قدیمی که در مرورگر و با کمک شبیه‌ساز Ruffle اجرا می‌شوند.",
-    description: "این بخش بازی‌های فلش را در یک آرشیو قابل مرور گردآوری می‌کند و امکان اجرای بازی‌ها را بدون نصب نرم‌افزار جداگانه فراهم می‌سازد.",
-    features: [
-      "مرور و اجرای بازی‌های آرشیو‌شده از صفحه بازی‌ها",
-      "اجرای فایل‌های SWF با شبیه‌ساز Ruffle مبتنی بر WebAssembly",
-      "پشتیبانی از بازی‌هایی که فایل‌های جانبی چندگانه دارند"
-    ],
-    technologies: ["Ruffle", "WebAssembly", "SWF", "JavaScript"],
-    links: [
-      { label: "رفتن به آرشیو بازی‌ها", href: "games.html" },
-      { label: "مخزن GitHub", href: "https://github.com/ashrafim2006/mashrace", external: true }
-    ]
-  },
+// لیست پروژه‌ها — برای اضافه کردن پروژه جدید، یک آبجکت به این آرایه اضافه کنید
+const PROJECTS = [
   {
     id: "historical-timeline",
     title: "مدیریت رویدادها | خط زمان",
-    category: "برنامه وب",
-    summary: "ابزاری تعاملی برای ثبت، مدیریت و نمایش رویدادهای تاریخی روی خط زمان.",
-    description: "پروژه خط زمان تاریخی امکان ثبت و مدیریت رویدادها و مشاهده آن‌ها در قالب یک خط زمان تعاملی را فراهم می‌کند.",
-    features: [
-      "ثبت و مدیریت رویدادهای تاریخی",
-      "نمایش رویدادها روی خط زمان تعاملی",
-      "دسترسی به نمای مدیریت رویدادها"
+    summary: "ابزار وب برای ثبت، مدیریت و نمایش رویدادهای تاریخی روی خط زمان تعاملی.",
+    description: [
+      "این پروژه یک ابزار تحت وب برای ثبت، دسته‌بندی و نمایش رویدادهای تاریخی به صورت خط زمان (Timeline) تعاملی است.",
+      "کاربران می‌توانند رویدادهای جدید اضافه کنند، تاریخ و توضیحات هر رویداد را مدیریت کنند و روند اتفاقات را به شکل منظم و بصری مرور نمایند."
     ],
-    technologies: ["Timeline", "Web App", "GitHub Pages"],
+    tags: ["HTML", "Timeline", "Web App", "GitHub Pages"],
+    screenshots: [],
     links: [
       {
-        label: "مدیریت رویدادها",
-        href: "https://ashrafim2006.github.io/histoircal-timeline/?view=manage-events",
-        external: true
+        label: "مشاهده دمو آنلاین",
+        url: "https://ashrafim2006.github.io/histoircal-timeline/?view=manage-events",
+        primary: true
+      },
+      {
+        label: "مخزن گیت‌هاب",
+        url: "https://github.com/ashrafim2006/histoircal-timeline",
+        primary: false
+      }
+    ]
+  },
+  {
+    id: "mashrace-ir",
+    title: "وب‌سایت شخصی MASHRACE.IR",
+    summary: "اولین پروژه وب من با ساختار چندصفحه‌ای، طراحی واکنش‌گرا، بخش مقالات و شبیه‌ساز بازی‌های فلش.",
+    description: [
+      "وب‌سایت شخصی من با هدف معرفی پروژه‌ها، انتشار مقالات فنی و ارائه آرشیو بازی‌های کلاسیک فلش طراحی و پیاده‌سازی شده است.",
+      "ساختار سایت به صورت ماژولار و بدون وابستگی به فریم‌ورک‌های سنگین نوشته شده تا سریع، سبک و قابل توسعه باشد."
+    ],
+    tags: ["HTML", "CSS", "JS", "GitHub Pages"],
+    screenshots: [],
+    links: [
+      {
+        label: "صفحه اصلی سایت",
+        url: "index.html",
+        primary: true
+      }
+    ]
+  },
+  {
+    id: "swf-runner",
+    title: "اجراکننده بازی‌های فلش (SWF)",
+    summary: "صفحه‌ای برای زنده کردن بازی‌های قدیمی با فرمت .swf به کمک موتور WebAssembly به نام Ruffle.",
+    description: [
+      "پس از توقف پشتیبانی مرورگرها از Adobe Flash Player، بسیاری از بازی‌ها و انیمیشن‌های قدیمی غیرقابل اجرا شدند.",
+      "در این بخش با استفاده از موتور متن‌باز Ruffle (مبتنی بر WebAssembly)، امکان اجرای مستقیم و امن فایل‌های .swf داخل مرورگرهای مدرن فراهم شده است."
+    ],
+    tags: ["Ruffle", "WebAssembly", "SWF"],
+    screenshots: [],
+    links: [
+      {
+        label: "ورود به بخش بازی‌ها",
+        url: "games.html",
+        primary: true
       }
     ]
   }

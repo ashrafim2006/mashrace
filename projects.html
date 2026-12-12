@@ -3,10 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="فهرست پروژه‌های محمد اشرفی و جزئیات هر پروژه در MASHRACE.IR" />
+  <meta name="description" content="پروژه‌ها و نمونه‌کارهای محمد اشرفی در MASHRACE.IR" />
   <title>MASHRACE.IR | پروژه‌ها</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .project-card-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--neon-cyan);
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -15,7 +36,7 @@
       <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
       <ul id="nav-links" class="nav-links">
         <li><a href="index.html">خانه</a></li>
-        <li><a href="projects.html" class="active" aria-current="page">پروژه‌ها</a></li>
+        <li><a href="projects.html" class="active">پروژه‌ها</a></li>
         <li><a href="blog.html">مقالات</a></li>
         <li><a href="games.html">بازی‌ها</a></li>
         <li><a href="lab.html">آزمایشگاه</a></li>
@@ -24,29 +45,58 @@
     </div>
   </header>
 
-  <main>
-    <section id="projects-list" class="section projects-page">
-      <div class="container">
-        <div class="section-header projects-heading">
-          <span class="badge" style="margin-bottom: 12px;">نمونه‌کارها</span>
-          <h1>پروژه‌ها و <span>جزئیات آن‌ها</span></h1>
-          <p>پروژه‌ها را مرور کنید و برای دیدن توضیحات، ویژگی‌ها، فناوری‌ها و پیوندهای هرکدام وارد صفحه جزئیات شوید.</p>
-        </div>
-        <div id="projects-grid" class="grid grid-3"></div>
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge" style="margin-bottom: 12px;">نمونه‌کارها</span>
+        <h2>پروژه‌ها و <span>دستاوردها</span></h2>
+        <p>
+          روی هر پروژه کلیک کنید تا توضیحات کامل، اسکرین‌شات‌ها و لینک‌های مرتبط آن را ببینید.
+        </p>
       </div>
-    </section>
 
-    <section id="project-detail" class="project-detail container" hidden aria-live="polite"></section>
+      <div id="projects-grid" class="grid grid-3"></div>
+    </div>
   </main>
 
-  <footer>
-    <div class="container" style="direction: ltr;">
-      &copy; 2026 MASHRACE.IR &mdash; Projects
+  <footer class="footer">
+    <div class="container">
+      <p>© ۱۴۰۴ — ساخته شده با ❤️ توسط محمد اشرفی | MASHRACE.IR</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
   <script src="data/projects.js"></script>
-  <script src="js/projects.js"></script>
+  <script>
+    const projectsGrid = document.getElementById("projects-grid");
+
+    if (Array.isArray(PROJECTS) && projectsGrid) {
+      PROJECTS.forEach((project) => {
+        const card = document.createElement("a");
+        card.className = "card project-card";
+        card.href = `project.html?id=${encodeURIComponent(project.id)}`;
+
+        const tagsHtml = (project.tags || [])
+          .map((tag) => `<span class="tag">${tag}</span>`)
+          .join("");
+
+        card.innerHTML = `
+          <div>
+            <h3>${project.title}</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              ${project.summary}
+            </p>
+            <div class="tags">${tagsHtml}</div>
+          </div>
+          <div class="project-card-footer">
+            <span>مشاهده جزئیات پروژه</span>
+            <span>←</span>
+          </div>
+        `;
+
+        projectsGrid.appendChild(card);
+      });
+    }
+  </script>
 </body>
 </html>

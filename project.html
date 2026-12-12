@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="جزئیات پروژه در MASHRACE.IR" />
+  <title>MASHRACE.IR | جزئیات پروژه</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--neon-cyan);
+      text-decoration: none;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-detail-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .project-detail-box h1 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .project-description p {
+      color: var(--text-main);
+      line-height: 1.95;
+      margin-top: 14px;
+    }
+
+    .project-section-title {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .screenshot-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .screenshot-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">MASHRACE<span>.IR</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="projects.html" class="active">پروژه‌ها</a></li>
+        <li><a href="blog.html">مقالات</a></li>
+        <li><a href="games.html">بازی‌ها</a></li>
+        <li><a href="lab.html">آزمایشگاه</a></li>
+        <li><a href="index.html#contact">ارتباط با من</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <a href="projects.html" class="back-link">→ بازگشت به لیست پروژه‌ها</a>
+
+      <div id="project-container"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© ۱۴۰۴ — ساخته شده با ❤️ توسط محمد اشرفی | MASHRACE.IR</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="data/projects.js"></script>
+  <script>
+    const container = document.getElementById("project-container");
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get("id");
+    const project = Array.isArray(PROJECTS)
+      ? PROJECTS.find((item) => item.id === projectId)
+      : null;
+
+    if (!project) {
+      container.innerHTML = `
+        <div class="project-detail-box">
+          <h1>پروژه پیدا نشد</h1>
+          <p style="color: var(--text-muted); margin: 12px 0 20px;">
+            پروژه مورد نظر وجود ندارد یا آدرس آن اشتباه است.
+          </p>
+          <a href="projects.html" class="btn btn-primary">مشاهده همه پروژه‌ها</a>
+        </div>
+      `;
+    } else {
+      document.title = `MASHRACE.IR | ${project.title}`;
+
+      const tagsHtml = (project.tags || [])
+        .map((tag) => `<span class="tag">${tag}</span>`)
+        .join("");
+
+      const descriptionHtml = (project.description || [project.summary])
+        .map((paragraph) => `<p>${paragraph}</p>`)
+        .join("");
+
+      const linksHtml = (project.links && project.links.length > 0)
+        ? project.links.map((link) => {
+            const isExternal = /^https?:\/\//i.test(link.url);
+            const targetAttrs = isExternal ? `target="_blank" rel="noopener noreferrer"` : "";
+            const btnClass = link.primary ? "btn btn-primary" : "btn btn-outline";
+            return `<a href="${link.url}" class="${btnClass}" ${targetAttrs}>${link.label}</a>`;
+          }).join("")
+        : `<p class="empty-state">لینکی برای این پروژه ثبت نشده است.</p>`;
+
+      const screenshotsHtml = (project.screenshots && project.screenshots.length > 0)
+        ? `<div class="screenshots-grid">
+            ${project.screenshots.map((shot) => `
+              <figure class="screenshot-card">
+                <img src="${shot.src}" alt="${shot.caption || project.title}" loading="lazy" />
+                ${shot.caption ? `<figcaption class="screenshot-caption">${shot.caption}</figcaption>` : ""}
+              </figure>
+            `).join("")}
+          </div>`
+        : `<p class="empty-state">هنوز اسکرین‌شاتی برای این پروژه اضافه نشده است.</p>`;
+
+      container.innerHTML = `
+        <section class="project-detail-box">
+          <h1>${project.title}</h1>
+          <div class="tags">${tagsHtml}</div>
+          <div class="project-description">
+            ${descriptionHtml}
+          </div>
+        </section>
+
+        <section class="project-detail-box">
+          <h2 class="project-section-title">لینک‌های مرتبط</h2>
+          <div class="links-grid">
+            ${linksHtml}
+          </div>
+        </section>
+
+        <section class="project-detail-box">
+          <h2 class="project-section-title">اسکرین‌شات‌ها</h2>
+          ${screenshotsHtml}
+        </section>
+      `;
+    }
+  </script>
+</body>
+</html>
